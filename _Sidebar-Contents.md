@@ -8,6 +8,7 @@
 * [[🔗 API 명세서|04.-API-Specification]]
 
 ### 💡 Engineering Logs
-* [[📝 기술 의사결정 (ADR)|06.-ADR]]
-* [[🚨 트러블슈팅 기록|07.-Troubleshooting]]
-* [[💬 회고 (Retrospective)|08.-Retrospectives]]
+* [[📝 기술 의사결정 (ADR)|05.-ADR]]
+* [[🚨 트러블슈팅 기록|06.-Troubleshooting]]
+* [[💬 회고 (Retrospective)|07.-Retrospectives]]
+* [[💻 기술 학습|08.-studying]]
