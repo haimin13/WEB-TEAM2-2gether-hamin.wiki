@@ -30,38 +30,30 @@
 
 ---
 
-# 🚀 기능
+# 🚀 기획 & 기능 명세
 
 <details>
-<summary>김현문</summary>
+<summary>기획 & 기능 명세 홈</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>이은기</summary>
+<summary>기획</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>임하민</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>정세호</summary>
+<summary>기능</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 ---
-
 # 🤔 고민한 내용
 
 <details>
@@ -128,33 +120,6 @@
 
 # 📝 회의록
 
-<details>
-<summary>5주차</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>6주차</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>7주차</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>8주차</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
 
 ---
 
