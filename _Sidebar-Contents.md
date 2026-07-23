@@ -43,14 +43,14 @@
 <details>
 <summary>기획</summary>
 
-<!-- 링크 추가 예정 -->
+- [[기획서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%ED%9A%8D%5D-v1.0)
 
 </details>
 
 <details>
 <summary>기능</summary>
 
-<!-- 링크 추가 예정 -->
+- [[기능 명세서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B8%B0%EB%8A%A5-%EB%AA%85%EC%84%B8-%EC%B4%9D%EA%B4%84)
 
 </details>
 
