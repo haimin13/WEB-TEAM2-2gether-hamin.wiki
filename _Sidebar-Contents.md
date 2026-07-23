@@ -6,7 +6,7 @@
 ### Rules
 * [[그라운드 룰|Ground-Rules]]
 * [[코드 컨벤션|Code-Convention]]
-* [[커밋 컨벤션|Commit-Convention]]
+* [[브랜치, 커밋 컨벤션|Commit-Convention]]
 
 ### 🛠️ Design & Specs
 * [[🗄️ DB 설계 (ERD)|03.-Database-Design]]
