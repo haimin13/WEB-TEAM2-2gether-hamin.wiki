@@ -51,7 +51,7 @@
 <summary>기능</summary>
 
 - [[기능 명세서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B8%B0%EB%8A%A5-%EB%AA%85%EC%84%B8-%EC%B4%9D%EA%B4%84)
-  - [[[기능명세] 경매(낙찰) ‐ Flow Chart]]
+  - [[[[기능명세] 경매(낙찰) ‐ Flow Chart]]
 
 </details>
 
