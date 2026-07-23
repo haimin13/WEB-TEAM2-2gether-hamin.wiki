@@ -51,7 +51,14 @@
 <summary>기능</summary>
 
 - [[기능 명세서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B8%B0%EB%8A%A5-%EB%AA%85%EC%84%B8-%EC%B4%9D%EA%B4%84)
-  -  [[기능명세] 경매(낙찰) ‐ Flow Chart](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EB%82%99%EC%B0%B0)-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 경매(낙찰) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EB%82%99%EC%B0%B0)-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 경매(생성) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EC%83%9D%EC%84%B1)-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 경매(유찰) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EC%9C%A0%EC%B0%B0)-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 경매(참여) 수동 입찰 ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EC%B0%B8%EC%97%AC)-%EC%88%98%EB%8F%99-%EC%9E%85%EC%B0%B0-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 회원(로그아웃) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%EB%A1%9C%EA%B7%B8%EC%95%84%EC%9B%83)-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 회원(로그인) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%EB%A1%9C%EA%B7%B8%EC%9D%B8)-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 회원(정보수정) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%EC%A0%95%EB%B3%B4%EC%88%98%EC%A0%95)-%E2%80%90-Flow-Chart)
+  - [[[기능명세] 회원(회원가입) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85)-%E2%80%90-Flow-Chart)
 
 </details>
 
