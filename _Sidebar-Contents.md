@@ -30,7 +30,7 @@
 
 ---
 
-# 🚀 소개할 만한 내용
+# 🚀 기능
 
 <details>
 <summary>김현문</summary>
