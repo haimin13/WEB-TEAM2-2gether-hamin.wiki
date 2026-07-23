@@ -126,28 +126,28 @@
 # ☀️ 데일리 스크럼
 
 <details>
-<summary>5주차</summary>
+<summary>1주차</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>6주차</summary>
+<summary>2주차</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>7주차</summary>
+<summary>3주차</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>8주차</summary>
+<summary>4주차</summary>
 
 <!-- 링크 추가 예정 -->
 
