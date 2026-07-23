@@ -131,9 +131,16 @@
 # 📝 회의록
 
 <details>
+<summary>설계</summary>
+
+- [[26.07.23] - ERD 설계 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-%E2%80%90-2026%E2%80%9007%E2%80%9023-ERD-%EC%84%A4%EA%B3%84-%EB%B0%8F-1%EC%B0%A8-%ED%99%95%EC%A0%95)
+
+</details>
+
+<details>
 <summary>주제</summary>
 
-- [[26.07.23] - ERD 설계 회의] (https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-%E2%80%90-2026%E2%80%9007%E2%80%9023-ERD-%EC%84%A4%EA%B3%84-%EB%B0%8F-1%EC%B0%A8-%ED%99%95%EC%A0%95)
+<!-- 링크 추가 예정 -->
 
 </details>
 
