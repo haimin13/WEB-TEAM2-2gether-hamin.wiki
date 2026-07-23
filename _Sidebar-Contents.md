@@ -1,28 +1,14 @@
 # 🐞 트러블 슈팅
 
 <details>
-<summary>김현문</summary>
+<summary>인프라</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>이은기</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>임하민</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>정세호</summary>
+<summary>백엔드</summary>
 
 <!-- 링크 추가 예정 -->
 
