@@ -1,16 +1,52 @@
-# 팀원소개
-| 이름 | 이메일 |
-| :--- | :--- |
-| 정세호 | [jyt001532@gmail.com](mailto:jyt001532@gmail.com) |
-| 이은기 | [bada4136@naver.com](mailto:bada4136@naver.com) |
-| 김현문 | [kimhm1219@gmail.com](mailto:kimhm1219@gmail.com) |
-| 임하민 | [gkals862@naver.com](mailto:gkals862@naver.com) |
+<div align="center">
 
-# Ground rule
-1. 의견 공유를 원활하게 하기 위한 친목 활동 (미정) 증바람/생맥/
-2. 아침 10시30~11시 회의 - 데일리 스크럼
-3. 10-19에는 프로젝트에 열심히 집중하자. 10-7
-4. 개인적인 소통은 카톡, 업무는 슬랙
-5. 불만사항 있으면 바로바로 이야기하기
-6. 긍정적인 언어 사용하기
-7. 하루에 1번씩 다같이 소나무공원가서 사담하기
+# 📚 Narratix Wiki
+
+**프로젝트 한 줄 소개**
+
+**소프티어 부트캠프 8기 - Team 2. 2gether**
+
+---
+
+### 🗂️ Wiki Navigation
+
+</div>
+
+<table align="center">
+  <tr>
+    <td align="center" width="300">
+      <a href="">
+        <img src="https://img.shields.io/badge/🤝_공통_위키-4A90E2?style=for-the-badge" alt="공통 위키" />
+      </a>
+      <br />
+      <sub>팀 전체 협업 프로세스 & 그라운드 룰</sub>
+    </td>
+    <td align="center" width="300">
+      <a href="">
+        <img src="https://img.shields.io/badge/🛠️_백엔드_위키-6DB33F?style=for-the-badge" alt="백엔드 위키" />
+      </a>
+      <br />
+      <sub>BE 기술 스택 & 아키텍처</sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+
+---
+
+## 👥 Team Members
+
+| [이은기](https://github.com/kimhji) | [정세호](https://github.com/w0uldy0u) | [김현문](https://github.com/pakxe) | [임하민](https://github.com/arty0928) |
+| :---: | :---: | :---: | :---: |
+| <img src="" width="120"> | <img src="" width="120"> | <img src="" width="120"> | <img src="" width="120"> |
+| **Backend** | **Backend** | **Backend** | **Backend** |
+
+
+<div align="center">
+
+---
+
+**💡 Tip:** 각 위키에서 더 자세한 기술 문서와 개발 가이드를 확인하실 수 있습니다.
+
+</div>
