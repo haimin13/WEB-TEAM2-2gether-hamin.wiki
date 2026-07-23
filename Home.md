@@ -23,6 +23,13 @@
     </td>
     <td align="center" width="300">
       <a href="">
+        <img src="https://img.shields.io/badge/📖_기획_&_기능_명세-F16728?style=for-the-badge" alt="기획 & 기능 명세" />
+      </a>
+      <br />
+      <sub>기획 & 기능 명세</sub>
+    </td>
+    <td align="center" width="300">
+      <a href="">
         <img src="https://img.shields.io/badge/🛠️_백엔드_위키-6DB33F?style=for-the-badge" alt="백엔드 위키" />
       </a>
       <br />
