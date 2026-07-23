@@ -14,6 +14,21 @@
 
 </details>
 
+<details>
+<summary>프론트</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+
+<details>
+<summary>DB</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
 ---
 
 # 🚀 기획 & 기능 명세
@@ -43,28 +58,28 @@
 # 🤔 고민한 내용
 
 <details>
-<summary>김현문</summary>
+<summary>인프라</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>이은기</summary>
+<summary>백엔드</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>임하민</summary>
+<summary>프론트</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>정세호</summary>
+<summary>DB</summary>
 
 <!-- 링크 추가 예정 -->
 
@@ -75,28 +90,28 @@
 # 📗 학습 내용
 
 <details>
-<summary>김현문</summary>
+<summary>주제1</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>이은기</summary>
+<summary>주제2</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>임하민</summary>
+<summary>주제3</summary>
 
 <!-- 링크 추가 예정 -->
 
 </details>
 
 <details>
-<summary>정세호</summary>
+<summary>주제4</summary>
 
 <!-- 링크 추가 예정 -->
 
@@ -106,6 +121,12 @@
 
 # 📝 회의록
 
+<details>
+<summary>주제</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
 
 ---
 
