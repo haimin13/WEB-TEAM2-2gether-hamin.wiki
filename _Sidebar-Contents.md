@@ -1,19 +1,223 @@
-### 📌 Overview
-* [[🏠 Home|Home]]
-* [[📋 프로젝트 개요|01.-Project-Overview]]
-* [[🏗️ 시스템 아키텍처|02.-Architecture]]
+# 🐞 트러블 슈팅
 
-### Rules
-* [[그라운드 룰|Ground-Rules]]
-* [[코드 컨벤션|Code-Convention]]
-* [[브랜치, 커밋 컨벤션|Commit-Convention]]
+<details>
+<summary>김현문</summary>
 
-### 🛠️ Design & Specs
-* [[🗄️ DB 설계 (ERD)|03.-Database-Design]]
-* [[🔗 API 명세서|04.-API-Specification]]
+<!-- 링크 추가 예정 -->
 
-### 💡 Engineering Logs
-* [[📝 기술 의사결정 (ADR)|05.-ADR]]
-* [[🚨 트러블슈팅 기록|06.-Troubleshooting]]
-* [[💬 회고 (Retrospective)|07.-Retrospectives]]
-* [[💻 기술 학습|08.-studying]]
+</details>
+
+<details>
+<summary>이은기</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>임하민</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>정세호</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+---
+
+# 🚀 소개할 만한 내용
+
+<details>
+<summary>김현문</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>이은기</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>임하민</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>정세호</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+---
+
+# 🤔 고민한 내용
+
+<details>
+<summary>김현문</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>이은기</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>임하민</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>정세호</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+---
+
+# 📗 학습 내용
+
+<details>
+<summary>김현문</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>이은기</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>임하민</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>정세호</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+---
+
+# 📝 회의록
+
+<details>
+<summary>5주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>6주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>7주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>8주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+---
+
+# ☀️ 데일리 스크럼
+
+<details>
+<summary>5주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>6주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>7주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>8주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+---
+
+# 🚀 주간 회고 (KPT)
+
+<details>
+<summary>5주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>6주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>7주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+<details>
+<summary>8주차</summary>
+
+<!-- 링크 추가 예정 -->
+
+</details>
+
+---
