@@ -54,6 +54,15 @@
 
 </details>
 
+</details>
+
+<details>
+<summary>ERD</summary>
+
+- [[물리 ERD]]()
+
+</details>
+
 ---
 # 🤔 고민한 내용
 
