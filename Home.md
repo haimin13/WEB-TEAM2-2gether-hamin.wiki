@@ -44,7 +44,7 @@
 
 ## 👥 Team Members
 
-| [이은기](https://github.com/kimhji) | [정세호](https://github.com/w0uldy0u) | [김현문](https://github.com/pakxe) | [임하민](https://github.com/arty0928) |
+| [이은기](https://github.com/eunki01) | [정세호](https://github.com/JeongSH1) | [김현문](https://github.com/hyeonyway) | [임하민](https://github.com/haimin13) |
 | :---: | :---: | :---: | :---: |
 | <img src="" width="120"> | <img src="" width="120"> | <img src="" width="120"> | <img src="" width="120"> |
 | **Backend** | **Backend** | **Backend** | **Backend** |
