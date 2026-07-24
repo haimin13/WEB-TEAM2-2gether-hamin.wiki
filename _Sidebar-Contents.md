@@ -67,7 +67,7 @@
 <details>
 <summary>ERD</summary>
 
-- [[물리 ERD]]()
+- [[ERD] 물리ERD](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5BERD%5D-%EB%AC%BC%EB%A6%ACERD)
 
 </details>
 
