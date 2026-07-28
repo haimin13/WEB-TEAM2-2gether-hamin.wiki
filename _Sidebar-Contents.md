@@ -172,6 +172,7 @@
 <summary>2주차</summary>
 
 - [[26.07.27] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9027)
+- [[26.07.27] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9028)
 
 </details>
 
