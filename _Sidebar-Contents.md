@@ -209,6 +209,7 @@
 <summary>2주차</summary>
 
 - [[26.07.27] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.27%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
+- [[26.07.28] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.28%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
 
 </details>
 
