@@ -1,4 +1,4 @@
-# MySQL InnoDB Lock 완전 정리
+# MySQL InnoDB Lock 정리
 
 > 기준: MySQL 8.4 / InnoDB  
 > 핵심: **InnoDB는 SQL의 WHERE 문장 자체가 아니라, 실행 계획이 실제로 스캔한 인덱스 레코드와 인덱스 구간을 잠근다.**
