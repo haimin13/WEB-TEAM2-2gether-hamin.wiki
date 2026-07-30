@@ -178,6 +178,7 @@
 
 - [[26.07.27] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9027)
 - [[26.07.28] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9028)
+- [[26.07.29] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9029)
 
 </details>
 
@@ -215,6 +216,7 @@
 
 - [[26.07.27] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.27%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
 - [[26.07.28] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.28%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
+- [[26.07.29] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.29%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
 
 </details>
 
