@@ -43,7 +43,7 @@
 <details>
 <summary>기획</summary>
 
-- [[기획서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%ED%9A%8D%5D-v1.0)
+- [[기획서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%ED%9A%8D%5D-v1.1)
 
 </details>
 
