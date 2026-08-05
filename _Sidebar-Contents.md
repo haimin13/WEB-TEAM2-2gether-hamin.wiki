@@ -153,6 +153,13 @@
 </details>
 
 <details>
+<summary>부하 테스트</summary>
+
+- [[26.08.05] ‐ 부하테스트 환경 및 시나리오 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.08.05%5D-%E2%80%90-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%ED%99%98%EA%B2%BD-%EB%B0%8F-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%ED%9A%8C%EC%9D%98)
+
+</details>
+
+<details>
 <summary>주제</summary>
 
 <!-- 링크 추가 예정 -->
@@ -179,13 +186,16 @@
 - [[26.07.27] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9027)
 - [[26.07.28] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9028)
 - [[26.07.29] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9029)
+- [[26.07.30] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9030)
+- [[26.07.31] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9031)
 
 </details>
 
 <details>
 <summary>3주차</summary>
 
-<!-- 링크 추가 예정 -->
+- [[26.08.04] - 데일리 스크럼(멘토링 대체)](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9008%E2%80%9004)
+- [[26.08.05] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9008%E2%80%9005)
 
 </details>
 
