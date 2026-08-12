@@ -148,7 +148,7 @@
 
 - [[26.07.23] - ERD 설계 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-2026%E2%80%9007%E2%80%9023-ERD-%EC%84%A4%EA%B3%84-%EB%B0%8F-1%EC%B0%A8-%ED%99%95%EC%A0%95)
 - [[26.07.24] - R&R 역할 분담 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-2026%E2%80%9007%E2%80%9024-R&R-%EC%97%AD%ED%95%A0%EB%B6%84%EB%8B%B4-%ED%9A%8C%EC%9D%98)
-
+- [[26.08.10] - Redis 도입 방식 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-2026%E2%80%9008%E2%80%9010-redis-%EB%8F%84%EC%9E%85-%EB%B0%A9%EC%8B%9D-%EB%85%BC%EC%9D%98)
 
 </details>
 
