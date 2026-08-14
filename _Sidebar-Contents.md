@@ -1,243 +1,109 @@
-# 🐞 트러블 슈팅
-
-<details>
-<summary>인프라</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>백엔드</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>프론트</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-
-<details>
-<summary>DB</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
----
-
-# 🚀 기획 & 기능 명세
-
-<details>
-<summary>기획 & 기능 명세 홈</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>기획</summary>
-
-- [[기획서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%ED%9A%8D%5D-v1.1)
-
-</details>
-
-<details>
-<summary>기능</summary>
-
-- [[기능 명세서]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B8%B0%EB%8A%A5-%EB%AA%85%EC%84%B8-%EC%B4%9D%EA%B4%84)
-  - [[[기능명세] 경매(낙찰) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EB%82%99%EC%B0%B0)-%E2%80%90-Flow-Chart)
-  - [[[기능명세] 경매(생성) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EC%83%9D%EC%84%B1)-%E2%80%90-Flow-Chart)
-  - [[[기능명세] 경매(유찰) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EC%9C%A0%EC%B0%B0)-%E2%80%90-Flow-Chart)
-  - [[[기능명세] 경매(참여) 수동 입찰 ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%EA%B2%BD%EB%A7%A4(%EC%B0%B8%EC%97%AC)-%EC%88%98%EB%8F%99-%EC%9E%85%EC%B0%B0-%E2%80%90-Flow-Chart)
-  - [[[기능명세] 회원(로그아웃) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%EB%A1%9C%EA%B7%B8%EC%95%84%EC%9B%83)-%E2%80%90-Flow-Chart)
-  - [[[기능명세] 회원(로그인) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%EB%A1%9C%EA%B7%B8%EC%9D%B8)-%E2%80%90-Flow-Chart)
-  - [[[기능명세] 회원(정보수정) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%EC%A0%95%EB%B3%B4%EC%88%98%EC%A0%95)-%E2%80%90-Flow-Chart)
-  - [[[기능명세] 회원(회원가입) ‐ Flow Chart]](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EA%B8%B0%EB%8A%A5%EB%AA%85%EC%84%B8%5D-%ED%9A%8C%EC%9B%90(%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85)-%E2%80%90-Flow-Chart)
-
-</details>
-
-</details>
-
-<details>
-<summary>ERD</summary>
-
-- [[ERD] 물리ERD](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5BERD%5D-%EB%AC%BC%EB%A6%ACERD)
-
-</details>
-
----
-# 🤔 고민한 내용
-
-<details>
-<summary>인프라</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>백엔드</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>DB</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
----
-
-# 📗 학습 내용
-
-<details>
-<summary>MySQL InnoDB 딥다이브</summary>
-
-- [[MySQL InnoDB 딥다이브 #1] ROW 하나를 저장할 때 MySQL 내부에서 일어나는 일 (feat. InnoDB Page)](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5BMySQL-InnoDB-%EB%94%A5%EB%8B%A4%EC%9D%B4%EB%B8%8C-%231%5D-ROW-%ED%95%98%EB%82%98%EB%A5%BC-%EC%A0%80%EC%9E%A5%ED%95%A0-%EB%95%8C-MySQL-%EB%82%B4%EB%B6%80%EC%97%90%EC%84%9C-%EC%9D%BC%EC%96%B4%EB%82%98%EB%8A%94-%EC%9D%BC-(feat.-InnoDB-Page))
-- [[MySQL InnoDB 딥다이브 #2] Page 구조로 이해하는 인덱스, 락, JOIN, 그리고 테이블 설계](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5BMySQL-InnoDB-%EB%94%A5%EB%8B%A4%EC%9D%B4%EB%B8%8C-%232%5D-Page-%EA%B5%AC%EC%A1%B0%EB%A1%9C-%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94-%EC%9D%B8%EB%8D%B1%EC%8A%A4,-%EB%9D%BD,-JOIN,-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84)
-- [[MySQL InnoDB 딥다이브 #3] 데이터 무결성의 최종 방어선: 제약 조건 설계와 운영 이슈](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5BMySQL-InnoDB-%EB%94%A5%EB%8B%A4%EC%9D%B4%EB%B8%8C-%233%5D-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AC%B4%EA%B2%B0%EC%84%B1%EC%9D%98-%EC%B5%9C%EC%A2%85-%EB%B0%A9%EC%96%B4%EC%84%A0:-%EC%A0%9C%EC%95%BD-%EC%A1%B0%EA%B1%B4-%EC%84%A4%EA%B3%84%EC%99%80-%EC%9A%B4%EC%98%81-%EC%9D%B4%EC%8A%88)
-- [[MySQL InnoDB 딥다이브 #4] 스캔한 인덱스가 잠긴다: Lock, Gap, Deadlock 정리](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5BMySQL-InnoDB-%EB%94%A5%EB%8B%A4%EC%9D%B4%EB%B8%8C-%234%5D-%EC%8A%A4%EC%BA%94%ED%95%9C-%EC%9D%B8%EB%8D%B1%EC%8A%A4%EA%B0%80-%EC%9E%A0%EA%B8%B4%EB%8B%A4:-Lock,-Gap,-Deadlock-%EC%A0%95%EB%A6%AC)
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>주제2</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>주제3</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
-<summary>주제4</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
----
-
-# 📝 회의록
-
-<details>
-<summary>설계</summary>
-
-- [[26.07.23] - ERD 설계 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-2026%E2%80%9007%E2%80%9023-ERD-%EC%84%A4%EA%B3%84-%EB%B0%8F-1%EC%B0%A8-%ED%99%95%EC%A0%95)
-- [[26.07.24] - R&R 역할 분담 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-2026%E2%80%9007%E2%80%9024-R&R-%EC%97%AD%ED%95%A0%EB%B6%84%EB%8B%B4-%ED%9A%8C%EC%9D%98)
-- [[26.08.10] - Redis 도입 방식 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%ED%9A%8C%EC%9D%98%EB%A1%9D%5D-2026%E2%80%9008%E2%80%9010-redis-%EB%8F%84%EC%9E%85-%EB%B0%A9%EC%8B%9D-%EB%85%BC%EC%9D%98)
-
-</details>
-
-<details>
-<summary>부하 테스트</summary>
-
-- [[26.08.05] ‐ 부하테스트 환경 및 시나리오 회의](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.08.05%5D-%E2%80%90-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%ED%99%98%EA%B2%BD-%EB%B0%8F-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%ED%9A%8C%EC%9D%98)
-
-</details>
-
-<details>
-<summary>주제</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
----
-
-# ☀️ 데일리 스크럼
-
-<details>
-<summary>1주차</summary>
-
-- [[26.07.21] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9021)
-- [[26.07.22] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9022)
-- [[26.07.23] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9023)
-- [[26.07.24] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9024)
-
-</details>
-
-<details>
-<summary>2주차</summary>
-
-- [[26.07.27] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9027)
-- [[26.07.28] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9028)
-- [[26.07.29] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9029)
-- [[26.07.30] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9030)
-- [[26.07.31] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9007%E2%80%9031)
-
-</details>
-
-<details>
-<summary>3주차</summary>
-
-- [[26.08.03] - 데일리 스크럼(멘토링 대체)](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9008%E2%80%9003)
-- [[26.08.04] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9008%E2%80%9004)
-- [[26.08.05] - 데일리 스크럼](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B%EB%8D%B0%EC%9D%BC%EB%A6%AC%EC%8A%A4%ED%81%AC%EB%9F%BC%5D-2026%E2%80%9008%E2%80%9005)
-
-</details>
-
-<details>
-<summary>4주차</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
----
-
-# 🚀 회고 (KPT)
-
-<details>
-<summary>1주차</summary>
-
-- [[26.07.20] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.20%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.07.21] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.21%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.07.22] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.22%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.07.23] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.23%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.07.24] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.24%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-
-</details>
-
-<details>
-<summary>2주차</summary>
-
-- [[26.07.27] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.27%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.07.28] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.28%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.07.29] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.29%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.07.30] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.07.30%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-
-</details>
-
-<details>
-<summary>3주차</summary>
-
-- [[26.08.03] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.08.03%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-- [[26.08.04] ‐ 데일리 회고](https://github.com/softeerbootcamp-8th/WEB-TEAM2-2gether/wiki/%5B26.08.04%5D-%E2%80%90-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
-
-</details>
-
-<details>
-<summary>4주차</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
----
+- [4.3 Notification / Wallet SSE](실시간-통신-Notification-Wallet-SSE)
+- [4.4 SSE 이벤트 계약](실시간-통신-SSE-이벤트-계약)
+- [4.5 SSE 재연결 및 Backoff](실시간-통신-SSE-재연결-및-Backoff)
+- [4.6 SSE Executor 구조](실시간-통신-SSE-Executor-구조)
+- [4.7 Virtual Thread와 동시성 제한](실시간-통신-Virtual-Thread와-동시성-제한)
+
+## 🧠 5. Redis Architecture
+
+- [5.1 Redis 도입 배경](Redis-Architecture-Redis-도입-배경)
+- [5.2 Redis를 실시간 상태 원장으로 사용한 이유](Redis-Architecture-실시간-상태-원장)
+- [5.3 Redis Key 설계](Redis-Architecture-Redis-Key-설계)
+- [5.4 Hash / ZSET / Stream 사용 전략](Redis-Architecture-자료구조-사용-전략)
+- [5.5 State Seeding](Redis-Architecture-State-Seeding)
+- [5.6 Cold Seed & Warm-up](Redis-Architecture-Cold-Seed-Warm-up)
+- [5.7 Projection Catch-up 검증](Redis-Architecture-Projection-Catch-up-검증)
+- [5.8 TTL 정책](Redis-Architecture-TTL-정책)
+- [5.9 Redis 장애 및 복구 전략](Redis-Architecture-Redis-장애-및-복구-전략)
+- [5.10 Redis Persistence / AOF](Redis-Architecture-Redis-Persistence-AOF)
+
+## 🚀 6. Performance
+
+- [6.1 부하 테스트 전략](Performance-부하-테스트-전략)
+- [6.2 Redis 도입 전 Baseline](Performance-Redis-도입-전-Baseline)
+- [6.3 DB Lock / Connection Pool 병목](Performance-DB-Lock-Connection-Pool-병목)
+- [6.4 Bid Query Index 최적화](Performance-Bid-Query-Index-최적화)
+- [6.5 Redis Cold Seed N+1 개선](Performance-Redis-Cold-Seed-N-1-개선)
+- [6.6 Auction 목록 ZSET 최적화](Performance-Auction-목록-ZSET-최적화)
+- [6.7 SSE 병목 분석](Performance-SSE-병목-분석)
+- [6.8 Virtual Thread 성능 실험](Performance-Virtual-Thread-성능-실험)
+- [6.9 최종 성능 개선 결과](Performance-최종-성능-개선-결과)
+
+## 🔐 7. Authentication & Security
+
+- [7.1 인증 구조 변화](Authentication-Security-인증-구조-변화)
+- [7.2 JWT vs Session 비교](Authentication-Security-JWT-vs-Session)
+- [7.3 Redis Session 채택](Authentication-Security-Redis-Session-채택)
+- [7.4 CSRF 처리](Authentication-Security-CSRF-처리)
+- [7.5 세션 절대 수명](Authentication-Security-세션-절대-수명)
+- [7.6 단일 로그인](Authentication-Security-단일-로그인)
+- [7.7 Multi-instance Session / SSE 종료 전파](Authentication-Security-Multi-instance-Session-SSE-종료-전파)
+
+## 💾 8. Database & Data
+
+- [8.1 MySQL Schema](Database-Data-MySQL-Schema)
+- [8.2 주요 도메인 모델](Database-Data-주요-도메인-모델)
+- [8.3 Auction / Bid](Database-Data-Auction-Bid)
+- [8.4 Wallet / Wallet Hold](Database-Data-Wallet-Wallet-Hold)
+- [8.5 Order](Database-Data-Order)
+- [8.6 Card / Statistics](Database-Data-Card-Statistics)
+- [8.7 Notification](Database-Data-Notification)
+- [8.8 Index 설계](Database-Data-Index-설계)
+- [8.9 Redis ↔ MySQL 정합성](Database-Data-Redis-MySQL-정합성)
+
+## ☁️ 10. Infrastructure & Deployment
+
+- [10.1 AWS Infrastructure](Infrastructure-Deployment-AWS-Infrastructure)
+- [10.2 EC2 / MySQL / Redis 구성](Infrastructure-Deployment-EC2-MySQL-Redis-구성)
+- [10.3 Nginx](Infrastructure-Deployment-Nginx)
+- [10.4 S3 / CloudFront](Infrastructure-Deployment-S3-CloudFront)
+- [10.5 Docker](Infrastructure-Deployment-Docker)
+- [10.6 CI/CD](Infrastructure-Deployment-CI-CD)
+- [10.7 GitHub Actions](Infrastructure-Deployment-GitHub-Actions)
+- [10.8 Monitoring](Infrastructure-Deployment-Monitoring)
+
+## 🔥 11. Trouble Shooting
+
+- [11.1 입찰 누적에 따른 MySQL filesort 병목](Trouble-Shooting-MySQL-filesort-병목)
+- [11.2 HikariCP Connection Pool 고갈](Trouble-Shooting-HikariCP-Connection-Pool-고갈)
+- [11.3 Redis Cold Seed N+1](Trouble-Shooting-Redis-Cold-Seed-N-1)
+- [11.4 Redis TTL로 인한 stale state 위험](Trouble-Shooting-Redis-TTL-stale-state)
+- [11.5 Redis 경매 종료 Scheduler 무한루프](Trouble-Shooting-Redis-경매-종료-Scheduler-무한루프)
+- [11.6 Redis / MySQL 시간 정밀도 불일치](Trouble-Shooting-Redis-MySQL-시간-정밀도-불일치)
+- [11.7 Projection 전체 정지 문제](Trouble-Shooting-Projection-전체-정지)
+- [11.8 Notification Recovery Deadlock](Trouble-Shooting-Notification-Recovery-Deadlock)
+- [11.9 SSE 무한 재연결](Trouble-Shooting-SSE-무한-재연결)
+- [11.10 SSE CPU 병목](Trouble-Shooting-SSE-CPU-병목)
+- [11.11 Redis 큰 정수 / Lua IEEE-754 문제](Trouble-Shooting-Redis-Lua-IEEE-754)
+
+## 📊 12. Monitoring & Operations
+
+- [12.1 Prometheus Metrics](Monitoring-Operations-Prometheus-Metrics)
+- [12.2 Grafana Dashboard](Monitoring-Operations-Grafana-Dashboard)
+- [12.3 SSE Connection Metrics](Monitoring-Operations-SSE-Connection-Metrics)
+- [12.4 Redis Metrics](Monitoring-Operations-Redis-Metrics)
+- [12.5 Projection Monitoring](Monitoring-Operations-Projection-Monitoring)
+- [12.6 Admin Recovery 기능](Monitoring-Operations-Admin-Recovery)
+
+## 📚 13. Development
+
+- [13.1 Git Branch 전략](Development-Git-Branch-전략)
+- [13.2 Issue / PR Convention](Development-Issue-PR-Convention)
+- [13.4 Backend 개발 환경](Development-Backend-개발-환경)
+- [13.5 Frontend 개발 환경](Development-Frontend-개발-환경)
+- [13.6 Local 실행 방법](Development-Local-실행-방법)
+
+## 📝 14. 데일리스크럼 & 회고
+
+- [14.1 기술 선택의 변화](데일리스크럼-회고-기술-선택의-변화)
+- [14.2 데일리스크럼](데일리스크럼-회고-데일리스크럼)
+- [14.3 잘한 점](데일리스크럼-회고-잘한-점)
+- [14.4 아쉬운 점](데일리스크럼-회고-아쉬운-점)
+- [14.5 추가 개선 사항](데일리스크럼-회고-추가-개선-사항)
+- [14.6 팀 회고](데일리스크럼-회고-팀-회고)
+
+## 📝 15. 회의록
+
+- [회의록 1](회의록-1)
+- [회의록 2](회의록-2)
+- [회의록 3](회의록-3)
