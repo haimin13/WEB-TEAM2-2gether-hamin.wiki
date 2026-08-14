@@ -89,13 +89,6 @@
 </details>
 
 <details>
-<summary>프론트</summary>
-
-<!-- 링크 추가 예정 -->
-
-</details>
-
-<details>
 <summary>DB</summary>
 
 <!-- 링크 추가 예정 -->
