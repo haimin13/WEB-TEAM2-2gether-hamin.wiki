@@ -1,3 +1,35 @@
+# 2gether Wiki
+
+## 📌 1. Project
+
+- [1.1 서비스 소개](Project-서비스-소개)
+- [1.2 서비스 기획 배경](Project-서비스-기획-배경)
+- [1.3 주요 기능](Project-주요-기능)
+- [1.4 팀원 및 역할](Project-팀원-및-역할)
+- [1.5 기술 스택](Project-기술-스택)
+
+## 📐 2. Architecture
+
+- [2.1 전체 시스템 아키텍처](Architecture-전체-시스템-아키텍처)
+- [2.2 Backend Architecture](Architecture-Backend-Architecture)
+- [2.5 Database ERD](Architecture-Database-ERD)
+- [2.6 주요 데이터 흐름](Architecture-주요-데이터-흐름)
+
+## ⚡ 3. 실시간 경매 시스템
+
+- [3.1 경매 및 입찰 정책](실시간-경매-시스템-경매-및-입찰-정책)
+- [3.2 입찰 동시성 처리](실시간-경매-시스템-입찰-동시성-처리)
+- [3.3 Redis Lua 기반 원자적 입찰](실시간-경매-시스템-Redis-Lua-기반-원자적-입찰)
+- [3.4 Wallet / Wallet Hold 처리](실시간-경매-시스템-Wallet-Wallet-Hold-처리)
+- [3.5 Redis Stream 기반 데이터 영속화](실시간-경매-시스템-Redis-Stream-기반-데이터-영속화)
+- [3.6 Redis → MySQL Projection](실시간-경매-시스템-Redis-MySQL-Projection)
+- [3.7 Projection 장애 및 복구](실시간-경매-시스템-Projection-장애-및-복구)
+- [3.8 경매 종료 및 마감 임박 처리](실시간-경매-시스템-경매-종료-및-마감-임박-처리)
+
+## 📡 4. 실시간 통신
+
+- [4.1 SSE 도입 이유](실시간-통신-SSE-도입-이유)
+- [4.2 Auction SSE](실시간-통신-Auction-SSE)
 - [4.3 Notification / Wallet SSE](실시간-통신-Notification-Wallet-SSE)
 - [4.4 SSE 이벤트 계약](실시간-통신-SSE-이벤트-계약)
 - [4.5 SSE 재연결 및 Backoff](실시간-통신-SSE-재연결-및-Backoff)
