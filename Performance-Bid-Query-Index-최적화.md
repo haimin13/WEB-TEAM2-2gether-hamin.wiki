@@ -4,6 +4,7 @@
 Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Auction은 안정적으로 처리되지만, 수천 건의 Bid History가 쌓인 오래된 Auction에서는 HikariCP가 빠르게 포화되는 차이가 나타났다.
 즉 Row Lock 자체뿐 아니라 **Transaction 안에서 수행되는 Bid 조회 비용이 Lock Hold Time을 늘리는 문제**가 있었다.
 ---
+
 ## 2. 기존 Query 문제
 입찰 Transaction에서는 Auction 상태 검증과 함께 최근 입찰/최고가/유효 입찰 조회가 반복됐다.
 누적 Bid가 약 7천 건 수준인 Auction에서 EXPLAIN ANALYZE를 확인한 결과, 일부 조회가 많은 Row를 읽고 Filesort까지 수행했다.
@@ -36,6 +37,7 @@ Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Au
 </table>
 기존에는 `auction_id` 단일 인덱스 중심으로 접근해 조건과 정렬을 충분히 커버하지 못했다.
 ---
+
 > 📷 **캡처/그래프 삽입 위치** — 인덱스 적용 전후 EXPLAIN 결과와 rows examined 비교 캡처를 넣어 주세요.
 
 ## 3. 개선 방향
@@ -48,6 +50,7 @@ Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Au
 - Filesort 제거
 - Transaction 내부 Query 시간 단축
 ---
+
 ## 4. 개선 결과
 ### EXPLAIN ANALYZE 비교
 <table header-row=\"true\">
@@ -128,6 +131,7 @@ Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Au
 </table>
 해당 테스트 보고서에는 동일 조건의 정확한 Stage별 p95/p99가 없으므로 그 값은 임의로 작성하지 않는다.
 ---
+
 ## 5. 원인 분석
 Index 적용 전에는 많은 Bid Row를 읽고 정렬하는 시간이 Transaction 내부에 포함됐다.
 ```plain text
@@ -146,8 +150,8 @@ Hikari Connection 점유 증가
 Composite Index는 이 중 **Transaction 내부 조회 비용**을 줄였다.
 하지만 하나의 Auction 상태를 DB Row Lock으로 직렬화하는 논리적 구조 자체를 없애지는 못한다.
 ---
+
 ## 6. 결론 및 다음 검증
 Composite Index를 통해 누적 Bid History가 Lock 병목을 증폭시키는 문제는 크게 완화했다.
 다만 Hot Auction의 상태 갱신을 MySQL Row Lock으로 직렬화하는 구조는 여전히 남아 있다. 이후 Redis Atomic State Update 구조로 Hot Path를 옮긴 뒤, 9차 테스트에서 같은 Stage 기준으로 다시 비교한다.
 > 이 문서는 codex의 도움을 받아 작성하였습니다
-

@@ -4,6 +4,7 @@
 초기 부하 테스트에서는 HikariCP Connection Pool 고갈이 가장 먼저 눈에 띄었다. 하지만 Connection Pool 자체가 원인인지, 더 앞단의 DB Lock과 Transaction 체류 시간이 원인인지 분리할 필요가 있었다.
 특히 실시간 경매는 특정 Auction 하나에 입찰이 집중될 수 있으므로, 동일 Row에 대한 `SELECT ... FOR UPDATE`가 병목의 핵심 후보였다.
 ---
+
 ## 2. 테스트 환경 및 조건
 3\\~4차에서는 SSE 영향을 제거한 Bid-only / Hot Auction 시나리오를 사용했다.
 - 여러 Auction 분산 부하
@@ -12,6 +13,7 @@
 - Connection Pool 30/50 계열과 100/100 확장 비교
 목적은 **인프라 스펙 부족과 DB Lock 구조 문제를 분리**하는 것이었다.
 ---
+
 > 📷 **캡처/그래프 삽입 위치** — Hikari Active/Pending, MySQL Lock Wait, API p95를 같은 시간축에 둔 Grafana 그래프를 넣어 주세요.
 
 ## 3. 테스트 결과
@@ -137,6 +139,7 @@ CPU가 포화되지 않았는데도 Hikari와 DB Lock 관련 지표가 포화됐
 </table>
 QPS 150부터 CPU는 약 6% 수준인데 Connection/Thread Pool은 이미 포화됐다.
 ---
+
 ## 4. 병목 원인 분석
 실제 대기 Query는 특정 Auction PK에 대한 `FOR UPDATE` Record Lock으로 확인됐다. Gap Lock이나 광범위 Lock보다 동일 Auction Row의 순수 직렬화가 핵심이었다.
 ```plain text
@@ -159,17 +162,20 @@ Hikari Pending 증가
 Connection Pool을 단순 확장해도 근본 원인은 해결되지 않았다. Hikari/Tomcat을 100/100으로 늘리자 Pending은 감소했지만 QPS 150 이상 평균 latency는 약 900\\~990ms 수준으로 오히려 악화됐다.
 더 많은 요청이 Connection을 얻어 MySQL Lock Wait Queue 안으로 들어갔을 뿐, 하나의 Auction Row가 동시에 처리할 수 있는 Transaction 수는 늘지 않았기 때문이다.
 ---
+
 ## 5. 추가로 발견한 Query 비용
 같은 QPS 50에서도 새 Auction은 정상인데 누적 입찰이 6,800건 이상인 오래된 Auction은 Pool 고갈이 반복됐다.
 Row Lock 자체뿐 아니라 Transaction 내부의 Bid History 조회 비용도 Lock Hold Time을 늘린다는 점을 확인했다.
 이 문제는 `6.4 Bid Query Index 최적화`에서 별도로 해결한다.
 ---
+
 ## 6. 개선 방향
 개선은 두 단계로 진행했다.
 1. Transaction 내부 Query 비용을 줄여 Lock 보유 시간을 단축
 2. 실시간 Auction/Wallet 상태 갱신 자체를 Redis Atomic Operation으로 이동해 DB Hot Path를 줄임
 Redis 구조의 실제 성능 효과는 9차 부하 테스트에서 동일 Hot Auction Stage로 검증한다.
 ---
+
 ## 7. 결론 및 다음 검증
 확정된 사실은 다음과 같다.
 - Connection Pool 고갈은 원인이 아니라 결과였다.
@@ -179,4 +185,3 @@ Redis 구조의 실제 성능 효과는 9차 부하 테스트에서 동일 Hot A
 - 누적 Bid Query 비용이 Lock Hold Time을 추가로 늘렸다.
 9차 Redis 테스트에서는 QPS 300\\~400 Hot Auction Stage에서 Hikari Active/Pending과 MySQL Lock 지표가 더 이상 기존처럼 포화되지 않는지 확인한다.
 > 이 문서는 codex의 도움을 받아 작성하였습니다
-

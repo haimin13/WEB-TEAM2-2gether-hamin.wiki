@@ -10,6 +10,7 @@ JWT와 Session을 일반론으로 비교하기보다 dbidding의 실제 요구�
 - Browser 기반 인증
 - 운영 복잡도 최소화
 ---
+
 ## 2. 후보 비교
 <table header-row=\"true\">
 <tr>
@@ -69,6 +70,7 @@ JWT와 Session을 일반론으로 비교하기보다 dbidding의 실제 요구�
 </tr>
 </table>
 ---
+
 > 📷 **캡처/그래프 삽입 위치** — JWT와 Redis Session의 인증·무효화·SSE 처리 경로를 나란히 비교한 다이어그램을 넣어 주세요.
 
 ## 3. JWT를 처음 선택한 이유
@@ -82,6 +84,7 @@ DB/Redis 조회 없이 Authentication 구성
 ```
 초기에는 Backend Instance가 늘어나도 별도의 Session Replication 없이 인증할 수 있다는 점이 장점이었다.
 ---
+
 ## 4. JWT 구조에서 커진 복잡도
 서비스 요구사항이 추가되면서 다음 상태가 필요해졌다.
 - Refresh Token Hash
@@ -93,6 +96,7 @@ DB/Redis 조회 없이 Authentication 구성
 - 기존 Token의 즉시 무효화 상태
 즉시 제어를 강화할수록 JWT의 Stateless 장점은 줄어들었다.
 ---
+
 ## 5. Redis Session을 선택한 이유
 이미 Redis를 서비스 핵심 인프라로 사용하고 있었고, 인증 상태도 Redis에서 관리하면 다음 요구사항을 하나의 State Model로 해결할 수 있었다.
 ```plain text
@@ -109,6 +113,7 @@ SSE 종료까지 전파
 성능상 Session이 JWT보다 우월하다고 주장하지 않는다. 오히려 보호 API마다 Redis 조회 비용이 추가된다.
 선택 기준은 성능이 아니라 **즉시 제어, 구현 단순성, 운영 일관성**이다.
 ---
+
 ## 6. 검증 기준
 <table header-row=\"true\">
 <tr>
@@ -144,9 +149,9 @@ SSE 종료까지 전파
 </table>
 성능 비교 수치는 별도 인증 성능 테스트를 수행하지 않았으므로 작성하지 않는다.
 ---
+
 ## 7. 결론
 JWT가 잘못된 선택이어서 Session으로 바꾼 것이 아니다.
 초기 Stateless 요구사항에는 JWT가 적합했다. 다만 서비스에 즉시 Revoke·단일 로그인·SSE 종료 제어가 필요해지면서 서버가 인증 상태를 직접 관리하는 편이 더 단순해졌다.
 현재 구조에서는 Redis Session을 사용한다.
 > 이 문서는 codex의 도움을 받아 작성하였습니다
-

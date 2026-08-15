@@ -10,6 +10,7 @@
 - SSE 연결과 인증 생명주기 연동
 - 복잡한 Refresh/Rotation 상태 관리 단순화
 ---
+
 ## 2. 기존 JWT 구조
 ```plain text
 Login
@@ -32,6 +33,7 @@ API 요청마다 Access Token 검증
 - Frontend Refresh 동기화
 Stateless를 위해 JWT를 선택했지만, 즉시 Revoke와 실시간 연결 제어를 구현하려면 별도 State Store가 결국 필요했다.
 ---
+
 > 📷 **캡처/그래프 삽입 위치** — JWT에서 Redis Session으로 전환한 인증 흐름 비교 다이어그램을 넣어 주세요.
 
 ## 3. 요구사항 변화
@@ -39,6 +41,7 @@ Stateless를 위해 JWT를 선택했지만, 즉시 Revoke와 실시간 연결 �
 예를 들어 다른 기기에서 새로 로그인했을 때 기존 Session뿐 아니라 기존 SSE 연결도 종료해야 한다.
 또한 이미 Redis를 Auction State, Stream, Session 관련 용도로 운영할 예정이었기 때문에 인증만 Stateless로 유지해 얻는 운영상 이점이 작아졌다.
 ---
+
 ## 4. 구조 변경
 최종적으로 Spring Session + Redis 기반 Session 인증으로 변경했다.
 ```plain text
@@ -54,6 +57,7 @@ Session Cookie 전달
 ```
 JWT Access/Refresh Token과 SSE Ticket 구조는 제거했다.
 ---
+
 ## 5. 선택 이유
 이 변경은 \"Session이 JWT보다 빠르다\"는 성능 판단이 아니다.
 dbidding의 요구사항에서는 다음 특성이 더 중요했다.
@@ -64,6 +68,7 @@ dbidding의 요구사항에서는 다음 특성이 더 중요했다.
 - SSE 종료와 Session Invalidating을 연결하기 쉬움
 - Refresh Token Rotation 상태 머신 제거
 ---
+
 ## 6. 검증
 최종 인증 구조에서는 다음 시나리오를 검증 대상으로 둔다.
 <table header-row=\"true\">
@@ -97,8 +102,8 @@ dbidding의 요구사항에서는 다음 특성이 더 중요했다.
 </tr>
 </table>
 ---
+
 ## 7. 최종 정책
 인증 구조는 Spring Security + Spring Session + Redis를 사용한다.
 JWT는 초기 요구사항에 적합했다. 다만 즉시 상태 제어와 SSE 생명주기가 중요한 현재 구조에서는 Redis Session이 더 단순하고 운영하기 쉬운 선택이다.
 > 이 문서는 codex의 도움을 받아 작성하였습니다
-

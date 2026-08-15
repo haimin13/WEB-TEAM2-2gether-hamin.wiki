@@ -10,6 +10,7 @@
 - Connection Pool / Tomcat Thread / JVM Memory 변화
 - Redis 적용 전후 동일 조건 비교
 ---
+
 ## 2. 테스트 환경 및 조건
 ### 공통 환경
 <table header-row=\"true\">
@@ -48,6 +49,7 @@
 </table>
 테스트 라운드에 따라 HikariCP, Tomcat connection, SSE executor, Virtual Thread, RAM/Heap 설정은 변경되었다. 설정 변경이 포함된 라운드는 해당 상세 문서에서 별도로 구분한다.
 ---
+
 > 📷 **캡처/그래프 삽입 위치** — 부하 테스트 시나리오와 관측 지표를 한눈에 보여 주는 구성도 또는 k6 실행 화면을 넣어 주세요.
 
 ## 3. 테스트 시나리오
@@ -60,6 +62,7 @@
 ### Bid-only
 SSE를 제거하고 입찰/조회 요청만 수행해 DB 병목과 SSE 병목을 분리한다.
 ---
+
 ## 4. Stage 설계 기준
 전체 테스트 평균 p95/p99 하나로 성능을 판단하지 않는다.
 부하가 상승하는 각 Stage에서 다음을 별도로 기록한다.
@@ -87,6 +90,7 @@ SSE를 제거하고 입찰/조회 요청만 수행해 DB 병목과 SSE 병목을
 </table>
 특히 **QPS 증가에 따라 p95/p99가 언제 급증하는지**를 병목 임계점으로 본다.
 ---
+
 ## 5. 측정 지표
 ### k6
 <table header-row=\"true\">
@@ -167,6 +171,7 @@ SSE를 제거하고 입찰/조회 요청만 수행해 DB 병목과 SSE 병목을
 </tr>
 </table>
 ---
+
 ## 6. 결과 해석 원칙
 성능 문제는 단일 지표로 확정하지 않는다.
 예를 들어 p95가 증가했을 때 같은 Stage에서 Hikari Pending과 Row Lock Wait가 함께 증가하고 CPU가 포화되지 않았다면, CPU 부족보다 DB Lock/Connection 점유를 우선 원인으로 본다.
@@ -184,6 +189,7 @@ CPU / Lock / Connection / GC 중 병목 축 분리
 동일 시나리오 재검증
 ```
 ---
+
 ## 7. 최종 비교 기준
 Redis 적용 후 9차 테스트에서도 동일한 Stage와 시나리오를 유지해 다음을 비교한다.
 - Stage별 p95 / p99
@@ -197,4 +203,3 @@ Redis 적용 후 9차 테스트에서도 동일한 Stage와 시나리오를 유�
 - GC / Swap
 Redis 적용 효과는 9차 결과가 나오기 전까지 확정하지 않는다.
 > 이 문서는 codex의 도움을 받아 작성하였습니다
-
