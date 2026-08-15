@@ -3,6 +3,7 @@
 ## 1. 배경 및 요구사항
 일반적인 Session Idle Timeout만 사용하면 사용자가 계속 활동하는 동안 Session이 장기간 유지될 수 있다.
 탈취된 Session이 무기한 연장되지 않도록, 보안 관점에서 **절대 수명(Absolute Lifetime)**을 별도로 둔다.
+
 ---
 
 ## 2. 정책
@@ -24,6 +25,7 @@ Session 무효화
 Idle Timeout과 Absolute Timeout은 목적이 다르다.
 - Idle Timeout: 일정 시간 사용하지 않은 Session 종료
 - Absolute Timeout: 계속 활동해도 최대 수명 도달 시 종료
+
 ---
 
 > 📷 **캡처/그래프 삽입 위치** — Idle Timeout과 Absolute Lifetime의 차이를 시간축으로 보여 주는 도식을 넣어 주세요.
@@ -40,6 +42,7 @@ Redis Session 무효화
 ↓
 각 Instance의 동일 Session SSE 종료
 ```
+
 ---
 
 ## 4. 검증 시나리오
@@ -69,6 +72,7 @@ Redis Session 무효화
 <td>종료</td>
 </tr>
 </table>
+
 ---
 
 ## 5. 최종 정책

@@ -3,6 +3,7 @@
 ## 1. 배경 및 문제 상황
 초기 입찰 구조는 MySQL Transaction을 중심으로 경매 상태, 지갑, 입찰 이력을 처리했다. 첫 부하 테스트의 목적은 최대 처리량을 찾는 것이었지만, 테스트가 반복될수록 하나의 병목이 아니라 DB Lock, Connection Pool, SSE, JVM Memory가 서로 다른 구간에서 순차적으로 드러났다.
 이 페이지는 Redis 적용 전 1\\~8차 테스트에서 **문제를 어떤 실험으로 좁혀 갔는지** 정리한 Baseline 문서다.
+
 ---
 
 ## 2. 테스트 환경
@@ -42,6 +43,7 @@
 </tr>
 </table>
 라운드가 진행되면서 HikariCP, Tomcat connection, SSE executor, Virtual Thread, RAM/Heap 설정은 단계적으로 변경됐다.
+
 ---
 
 > 📷 **캡처/그래프 삽입 위치** — 1~8차 테스트에서 병목이 어떻게 이동했는지 보여 주는 라운드별 지표 그래프를 넣어 주세요.
@@ -106,6 +108,7 @@ Virtual Thread가 정상 적용됐고 문제가 확인된 scheduler를 동시에
 RAM을 약 1.8GiB로 늘리고 Heap을 재조정했다.
 1000-tier 실패율은 9.30%, Full GC는 전체 세션 0회가 되었고 pure250 기준 swap-in도 약 339.4 page/s → 4.1 page/s로 크게 감소했다.
 하지만 단일 Hot Auction에서는 여전히 매우 높은 latency가 남아 있어 JVM 안정화와 DB Lock 병목은 별개의 문제임을 다시 확인했다.
+
 ---
 
 ## 4. Redis 도입 전 확정된 병목
@@ -136,6 +139,7 @@ RAM을 약 1.8GiB로 늘리고 Heap을 재조정했다.
 <td>7차 GC/OS 지표, 8차 RAM 증설 비교</td>
 </tr>
 </table>
+
 ---
 
 ## 5. Redis 적용 전 Baseline의 의미

@@ -3,6 +3,7 @@
 ## 1. 배경 및 문제 상황
 SSE Fan-out은 많은 독립 I/O 작업을 만들기 때문에 기존 Bounded Thread Pool보다 Virtual Thread가 더 적합할 수 있다고 판단했다.
 하지만 테스트 과정에서 Virtual Thread 자체의 효과와 JVM Memory 문제를 분리해야 했다.
+
 ---
 
 ## 2. 테스트 과정
@@ -14,6 +15,7 @@ Virtual Thread를 정상 적용하고 문제가 확인된 Scheduler를 비활성
 같은 903MB RAM 환경에서 다시 높은 실패율과 Full GC가 나타나 GC Log, Major Page Fault, Swap을 함께 분석했다.
 ### 8차
 RAM을 약 1.8GiB로 늘리고 Heap을 재조정해 JVM/OS Memory 병목을 재검증했다.
+
 ---
 
 > 📷 **캡처/그래프 삽입 위치** — 5~8차별 실패율, Full GC, swap I/O를 비교한 그래프 또는 GC 로그 캡처를 넣어 주세요.
@@ -62,6 +64,7 @@ RAM을 약 1.8GiB로 늘리고 Heap을 재조정해 JVM/OS Memory 병목을 재�
 </tr>
 </table>
 5차→6차는 Virtual Thread 적용과 Scheduler 비활성화가 동시에 일어났기 때문에 개선분을 Virtual Thread 하나의 효과로 해석하지 않는다.
+
 ---
 
 ## 4. 6차 k6 결과
@@ -113,6 +116,7 @@ RAM을 약 1.8GiB로 늘리고 Heap을 재조정해 JVM/OS Memory 병목을 재�
 </tr>
 </table>
 1000-tier가 처음 OOM 없이 완주했지만 tail latency와 실패율은 여전히 높았다.
+
 ---
 
 ## 5. 7차 — GC / Swap 분석
@@ -127,6 +131,7 @@ GC pause 구간에서 Major Page Fault와 Swap I/O가 함께 증가했다. Old G
 - OS Page Cache
 - Docker / Nginx
 - Socket / SSE Connection
+
 ---
 
 ## 6. 8차 — RAM 증설 검증
@@ -180,6 +185,7 @@ RAM을 약 1.8GiB로 늘리고 Heap을 조정했다.
 </table>
 pure250 기준 Swap-in도 약 339.4 page/s → 4.1 page/s로 크게 감소했다.
 RAM 증설 후 Full GC와 Swap Pressure가 크게 줄어 JVM/OS Memory 계층의 불안정성은 완화됐다.
+
 ---
 
 ## 7. 남은 병목
@@ -194,6 +200,7 @@ Hot Auction DB Lock 문제
 → 여전히 남음
 ```
 즉 RAM 증설과 Virtual Thread가 DB Row Lock 문제를 해결한 것은 아니다.
+
 ---
 
 ## 8. 결론

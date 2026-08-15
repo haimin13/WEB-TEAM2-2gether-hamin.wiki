@@ -9,6 +9,7 @@
 - SSE 연결 수 증가가 Backend에 미치는 영향
 - Connection Pool / Tomcat Thread / JVM Memory 변화
 - Redis 적용 전후 동일 조건 비교
+
 ---
 
 ## 2. 테스트 환경 및 조건
@@ -48,6 +49,7 @@
 </tr>
 </table>
 테스트 라운드에 따라 HikariCP, Tomcat connection, SSE executor, Virtual Thread, RAM/Heap 설정은 변경되었다. 설정 변경이 포함된 라운드는 해당 상세 문서에서 별도로 구분한다.
+
 ---
 
 > 📷 **캡처/그래프 삽입 위치** — 부하 테스트 시나리오와 관측 지표를 한눈에 보여 주는 구성도 또는 k6 실행 화면을 넣어 주세요.
@@ -61,6 +63,7 @@
 입찰 Rate를 고정하고 SSE 사용자 수를 증가시켜 연결 수 자체와 Broadcast Fan-out 비용을 분리한다.
 ### Bid-only
 SSE를 제거하고 입찰/조회 요청만 수행해 DB 병목과 SSE 병목을 분리한다.
+
 ---
 
 ## 4. Stage 설계 기준
@@ -89,6 +92,7 @@ SSE를 제거하고 입찰/조회 요청만 수행해 DB 병목과 SSE 병목을
 </tr>
 </table>
 특히 **QPS 증가에 따라 p95/p99가 언제 급증하는지**를 병목 임계점으로 본다.
+
 ---
 
 ## 5. 측정 지표
@@ -170,6 +174,7 @@ SSE를 제거하고 입찰/조회 요청만 수행해 DB 병목과 SSE 병목을
 <td>Broadcast 작업 포화 여부</td>
 </tr>
 </table>
+
 ---
 
 ## 6. 결과 해석 원칙
@@ -188,6 +193,7 @@ CPU / Lock / Connection / GC 중 병목 축 분리
 ↓
 동일 시나리오 재검증
 ```
+
 ---
 
 ## 7. 최종 비교 기준

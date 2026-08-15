@@ -3,6 +3,7 @@
 ## 1. 배경 및 문제 상황
 Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Auction은 안정적으로 처리되지만, 수천 건의 Bid History가 쌓인 오래된 Auction에서는 HikariCP가 빠르게 포화되는 차이가 나타났다.
 즉 Row Lock 자체뿐 아니라 **Transaction 안에서 수행되는 Bid 조회 비용이 Lock Hold Time을 늘리는 문제**가 있었다.
+
 ---
 
 ## 2. 기존 Query 문제
@@ -36,6 +37,7 @@ Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Au
 </tr>
 </table>
 기존에는 `auction_id` 단일 인덱스 중심으로 접근해 조건과 정렬을 충분히 커버하지 못했다.
+
 ---
 
 > 📷 **캡처/그래프 삽입 위치** — 인덱스 적용 전후 EXPLAIN 결과와 rows examined 비교 캡처를 넣어 주세요.
@@ -49,6 +51,7 @@ Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Au
 - Amount 기준 정렬/최고가 탐색 비용 감소
 - Filesort 제거
 - Transaction 내부 Query 시간 단축
+
 ---
 
 ## 4. 개선 결과
@@ -130,6 +133,7 @@ Hot Auction 테스트에서 같은 Rate라도 누적 입찰 수가 적은 새 Au
 </tr>
 </table>
 해당 테스트 보고서에는 동일 조건의 정확한 Stage별 p95/p99가 없으므로 그 값은 임의로 작성하지 않는다.
+
 ---
 
 ## 5. 원인 분석
@@ -149,6 +153,7 @@ Hikari Connection 점유 증가
 ```
 Composite Index는 이 중 **Transaction 내부 조회 비용**을 줄였다.
 하지만 하나의 Auction 상태를 DB Row Lock으로 직렬화하는 논리적 구조 자체를 없애지는 못한다.
+
 ---
 
 ## 6. 결론 및 다음 검증

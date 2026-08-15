@@ -4,6 +4,7 @@
 Redis Session을 사용하면 인증 상태는 모든 Backend Instance가 공유할 수 있다.
 하지만 SSE 연결 객체(`SseEmitter`)는 각 Backend Instance의 Memory에 존재한다.
 Session을 Redis에서 삭제하는 것만으로는 다른 Instance에 열린 SSE 연결을 즉시 종료할 수 없다.
+
 ---
 
 ## 2. 구조적 차이
@@ -15,6 +16,7 @@ SSE Connection
 → 각 Backend Instance Local Memory
 ```
 예를 들어 사용자가 Instance A에서 로그인하고 Instance B와 SSE 연결을 유지하고 있다면, Instance A에서 Logout 처리 후 Redis Session을 삭제해도 Instance B의 Emitter는 직접 알 수 없다.
+
 ---
 
 > 📷 **캡처/그래프 삽입 위치** — Redis Session 삭제와 Pub/Sub 종료 신호가 여러 Instance로 전파되는 구조를 넣어 주세요.
@@ -35,6 +37,7 @@ Local SSE Registry 검색
 해당 Session의 Emitter 종료
 ```
 보안 경계는 **Session 삭제**다. Pub/Sub 이벤트 전달 자체를 인증 무효화의 유일한 근거로 사용하지 않는다.
+
 ---
 
 ## 4. 왜 Session 삭제가 먼저인가
@@ -44,6 +47,7 @@ Instance 재시작이나 순간적인 연결 문제로 종료 이벤트를 놓�
 1. Redis Session을 먼저 무효화
 2. 이후 SSE 종료 이벤트 Publish
 Pub/Sub 이벤트를 놓치더라도 다음 SSE 재연결이나 API 요청에서는 이미 Session이 없기 때문에 인증에 실패한다.
+
 ---
 
 ## 5. Pub/Sub 유실 대응
@@ -54,6 +58,7 @@ Pub/Sub 이벤트를 놓치더라도 다음 SSE 재연결이나 API 요청에서
 - 보호 API 요청마다 Session 검증
 - 재연결 시 인증 실패하면 SSE 연결 거부
 Pub/Sub은 **빠른 연결 종료를 위한 Accelerator** 역할을 맡는다.
+
 ---
 
 ## 6. Durable Notification과의 구분
@@ -76,6 +81,7 @@ Pub/Sub은 **빠른 연결 종료를 위한 Accelerator** 역할을 맡는다.
 </tr>
 </table>
 사용자 알림은 Last-Event-ID 또는 저장된 알림 상태를 이용해 재연결 시 복구할 수 있게 한다.
+
 ---
 
 ## 7. 검증 시나리오
@@ -105,6 +111,7 @@ Pub/Sub은 **빠른 연결 종료를 위한 Accelerator** 역할을 맡는다.
 <td>401</td>
 </tr>
 </table>
+
 ---
 
 ## 8. 최종 정책

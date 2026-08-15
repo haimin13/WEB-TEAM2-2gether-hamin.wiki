@@ -4,6 +4,7 @@
 Session 방식을 선택한 뒤 가장 중요한 요구사항은 Multi-instance 환경에서 인증 상태를 공유하는 것이었다.
 In-memory HttpSession을 사용하면 Instance마다 Session이 분리되므로 Sticky Session이나 Session Replication이 필요하다.
 서비스가 이미 Redis를 사용하고 있어 Spring Session의 Redis Repository로 인증 상태를 중앙화했다.
+
 ---
 
 ## 2. 구조
@@ -19,6 +20,7 @@ Spring Session Repository
 Redis
 ```
 어느 Backend Instance로 요청이 들어가더라도 동일 Session ID로 같은 인증 정보를 조회한다.
+
 ---
 
 > 📷 **캡처/그래프 삽입 위치** — 다중 Instance가 Redis Session을 공유하는 구조를 보여 주는 배포 다이어그램을 넣어 주세요.
@@ -36,6 +38,7 @@ principal:userId
 - 단일 로그인
 - 계정 상태 변경 시 전체 Session 폐기
 - 특정 Session과 연결된 SSE 종료
+
 ---
 
 ## 4. Cookie 정책
@@ -46,6 +49,7 @@ Browser 인증은 Session Cookie를 사용한다.
 - 적절한 SameSite 정책
 - HTTPS 환경에서만 운영
 Frontend의 Cross-Origin 요청이 필요한 경우 `credentials` 정책과 CORS 설정을 함께 맞춘다.
+
 ---
 
 ## 5. Redis 장애 시 정책
@@ -60,6 +64,7 @@ Redis 장애
 → 보호 API Fail-Closed
 ```
 Public Read API 등 인증이 필요 없는 경로는 별도 정책에 따라 계속 제공할 수 있다.
+
 ---
 
 ## 6. 검증
@@ -89,6 +94,7 @@ Public Read API 등 인증이 필요 없는 경로는 별도 정책에 따라 �
 <td>저장 상태 기준 정상 처리</td>
 </tr>
 </table>
+
 ---
 
 ## 7. 최종 정책
