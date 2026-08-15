@@ -38,16 +38,14 @@
 
 ## 🧠 5. Redis Architecture
 
-- [5.1 Redis 도입 배경](Redis-Architecture-Redis-도입-배경)
-- [5.2 Redis를 실시간 상태 원장으로 사용한 이유](Redis-Architecture-실시간-상태-원장)
-- [5.3 Redis Key 설계](Redis-Architecture-Redis-Key-설계)
-- [5.4 Hash / ZSET / Stream 사용 전략](Redis-Architecture-자료구조-사용-전략)
-- [5.5 State Seeding](Redis-Architecture-State-Seeding)
-- [5.6 Cold Seed & Warm-up](Redis-Architecture-Cold-Seed-Warm-up)
-- [5.7 Projection Catch-up 검증](Redis-Architecture-Projection-Catch-up-검증)
-- [5.8 TTL 정책](Redis-Architecture-TTL-정책)
-- [5.9 Redis 장애 및 복구 전략](Redis-Architecture-Redis-장애-및-복구-전략)
-- [5.10 Redis Persistence / AOF](Redis-Architecture-Redis-Persistence-AOF)
+- [5.1 Redis 도입 배경 - 실시간 상태 원장으로 사용한 이유](Redis-Architecture-실시간-상태-원장)
+- [5.2 Redis Key 설계](Redis-Architecture-Redis-Key-설계)
+- [5.3 Hash / ZSET / Stream 사용 전략](Redis-Architecture-자료구조-사용-전략)
+- [5.4 State Seeding](Redis-Architecture-State-Seeding)
+- [5.5 Cold Seed & Warm-up](Redis-Architecture-Cold-Seed-Warm-up)
+- [5.6 Redis Stream → DB Projection과 Catch-up 검증](Redis-Architecture-Redis-Stream-DB-Projection-Catch-up)
+- [5.7 TTL 정책](Redis-Architecture-TTL-정책)
+- [5.8 Redis 장애 및 복구 전략](Redis-Architecture-Redis-장애-및-복구-전략)
 
 ## 🚀 6. Performance
 
