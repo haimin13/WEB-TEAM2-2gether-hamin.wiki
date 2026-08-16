@@ -1,4 +1,4 @@
-# 12.5 Projection Monitoring
+# 11.5 Projection Monitoring
 
 ## 1. 개요 및 관측 목표
 Redis 인메모리 트랜잭션과 MySQL RDB 간의 비동기 영속화 파이프라인이 정상적으로 동작하고 있는지, 투영 지연(Lag)이나 처리 실패(Error)가 발생하지 않는지 감시합니다.
