@@ -83,14 +83,14 @@
 
 ## ☁️ 9. Infrastructure & Deployment
 
-- [9.1 AWS Infrastructure](10.1-AWS-Infrastructure)
-- [9.2 Public EC2 - Docker, Nginx, Backend](10.2-Public-EC2-Docker-Nginx-Backend)
-- [9.3 Public EC2 - NAT](10.3-Public-EC2-NAT)
-- [9.4 Private EC2 - MySQL](10.4-Private-EC2-MySQL)
-- [9.5 Private EC2 - Redis](10.5-Private-EC2-Redis)
-- [9.6 Public EC2 - Monitoring](10.6-Public-EC2-Monitoring)
-- [9.7 S3 / CloudFront](10.7-S3-CloudFront)
-- [9.8 CI/CD](10.8-CI-CD)
+- [9.1 AWS Infrastructure](9.1-AWS-Infrastructure)
+- [9.2 Public EC2 - Docker, Nginx, Backend](9.2-Public-EC2-Docker-Nginx-Backend)
+- [9.3 Public EC2 - NAT](9.3-Public-EC2-NAT)
+- [9.4 Private EC2 - MySQL](9.4-Private-EC2-MySQL)
+- [9.5 Private EC2 - Redis](9.5-Private-EC2-Redis)
+- [9.6 Public EC2 - Monitoring](9.6-Public-EC2-Monitoring)
+- [9.7 S3 / CloudFront](9.7-S3-CloudFront)
+- [9.8 CI/CD](9.8-CI-CD)
 
 ## 🔥 10. Trouble Shooting
 
