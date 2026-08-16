@@ -1,4 +1,4 @@
-# 12.3 SSE Connection Metrics
+# 11.3 SSE Connection Metrics
 
 ## 1. 개요 및 계측 배경
 Server-Sent Events (SSE)는 실시간 경매 호가창 갱신과 사용자 알림을 전달하는 핵심 푸시 채널입니다. 
