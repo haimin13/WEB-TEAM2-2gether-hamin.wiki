@@ -104,59 +104,43 @@ Header가 없는 환경이나 Proxy를 고려해 정책을 명확히 정의한�
 </tr>
 
 <tr>
-<td>정상 Session + 허용된 Origin + 정상 CSRF Token</td>
+<td>정상 Session + 정상 CSRF Token</td>
 <td>요청 처리</td>
 <td>통과</td>
 </tr>
 
 <tr>
-<td>정상 Session + CSRF Token 누락</td>
+<td>Session은 있으나 CSRF Token 없음</td>
 <td>403 Forbidden</td>
 <td>403 Forbidden</td>
 </tr>
 
 <tr>
-<td>정상 Session + 잘못된 CSRF Token</td>
+<td>허용되지 않은 Origin + 정상 CSRF Token</td>
 <td>403 Forbidden</td>
 <td>403 Forbidden</td>
 </tr>
 
 <tr>
-<td><code>Sec-Fetch-Site: cross-site</code></td>
+<td><code>Sec-Fetch-Site: cross-site</code> 로그인 요청</td>
 <td>403 Forbidden</td>
 <td>403 Forbidden</td>
 </tr>
 
 <tr>
-<td>허용되지 않은 Origin</td>
-<td>403 Forbidden</td>
-<td>403 Forbidden</td>
-</tr>
-
-<tr>
-<td>Origin 없음 + 허용되지 않은 Referer</td>
-<td>403 Forbidden</td>
-<td>403 Forbidden</td>
-</tr>
-
-<tr>
-<td>Origin / Referer 모두 없음</td>
-<td>현재 정책상 출처 검증 통과</td>
+<td>허용된 Origin의 로그인 요청</td>
+<td>CSRF Token 없이 처리</td>
 <td>통과</td>
 </tr>
 
 <tr>
-<td>Login / Signup + 허용된 요청 출처</td>
-<td>CSRF Token 검증 없이 처리</td>
-<td>통과</td>
-</tr>
-
-<tr>
-<td>GET / HEAD 등 Safe Method</td>
-<td>CSRF Filter 검증 생략</td>
+<td>GET 등 Safe Method</td>
+<td>CSRF Token 검증 생략</td>
 <td>통과</td>
 </tr>
 </table>
+
+위 표는 주요 보안 분기를 대표하는 검증 시나리오만 정리했다.
 
 ---
 
