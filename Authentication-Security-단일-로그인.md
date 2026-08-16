@@ -7,32 +7,68 @@
 ---
 
 ## 2. 기존 문제
-단순 Session 인증만 사용하면 사용자의 여러 Session이 Redis에 동시에 남을 수 있다.
-새 로그인 시 현재 사용자의 기존 Session을 찾을 Index가 필요하다.
+
+단순 Session 인증만 사용하면 사용자의 여러 Session이 Redis에 동시에 남을 수 있기 때문에 새 로그인 시 동일 사용자의 기존 33Session을 찾아 제거할 수 있어야 한다.
+이를 위해 Spring Session의 Principal Index를 사용한다.
 
 ---
 
-> 📷 **캡처/그래프 삽입 위치** — 새 로그인 시 기존 Session과 SSE가 종료되는 흐름을 보여 주는 시퀀스 다이어그램을 넣어 주세요.
-
 ## 3. Principal Index 활용
-Spring Session의 Principal Index를 이용해 사용자 ID 기준 활성 Session을 조회한다.
-```plain text
-새 로그인 성공
-↓
-Principal Index에서 userId의 기존 Session 조회
-↓
-기존 Session 무효화
-↓
-기존 Session ID 종료 이벤트 발행
-↓
-새 Session 생성/유지
+새로운 로그인에 성공하면 Spring Session의 Principal Index를 이용해
+동일 사용자의 기존 Session을 조회한다.
+
+현재 로그인 과정에서 사용할 Session은 유지하고,
+그 외 기존 Session에 대해서는 SSE 종료 이벤트를 발행한 뒤 Session Repository에서 제거한다.
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    participant N as 새 Client
+    participant B as Backend
+    participant R as Redis Session
+    participant P as Redis Pub/Sub
+    participant I as Backend Instances
+    participant O as 기존 Client
+
+    N->>B: 로그인 요청
+    B->>B: 계정 인증 성공
+    B->>B: 새 Session 생성 / Session ID 교체
+
+    B->>R: Principal Index로 userId Session 조회
+    R-->>B: 기존 Session 목록
+
+    loop 현재 Session을 제외한 기존 Session
+        B->>P: 기존 Session ID 종료 이벤트 발행
+        P-->>I: 종료 이벤트 전파
+        I-->>O: 해당 Session의 SSE 종료
+        B->>R: 기존 Session 삭제
+    end
+
+    B->>R: 새 Session 인증 정보 저장
+    B-->>N: 로그인 성공 + CSRF Token
 ```
-이 구조에서는 별도의 JWT Token Family나 Refresh Token 목록 없이도 사용자 기준 Session을 제어할 수 있다.
+
+Spring Session은 Session에 저장된 principalName을 기준으로
+사용자별 Session을 역조회할 수 있는 Principal Index를 제공한다.
+
+이를 통해 별도의 사용자별 Session Registry를 직접 구현하지 않고도
+동일 계정의 기존 Session을 찾아 정리할 수 있다.
+
+현재 구현에서는 조회된 Session 중 새 로그인에서 사용할 현재 Session ID는 제외하고,
+나머지 Session에 대해 다음 순서로 처리한다.
+
+1. 기존 Session ID를 기준으로 SSE 종료 이벤트 발행
+2. 기존 Session을 Session Repository에서 삭제
+3. 새 Session에 사용자 인증 정보와 CSRF Token 저장
+
+따라서 다른 기기에서 다시 로그인하면 기존 인증 상태를 제거하면서,
+기존 Session에 연결되어 있던 개인화 SSE 연결도 함께 종료할 수 있다.
 
 ---
 
 ## 4. SSE 연동
-기존 Session을 Redis에서 삭제해도 각 Backend Instance의 Memory에 보관된 `SseEmitter`가 즉시 사라지는 것은 아니다.
+기존 Session을 Spring Session Repository에서 제거하더라도, 각 Backend Instance의 Memory에 보관된 `SseEmitter`가 자동으로 종료되는 것은 아니다.
 따라서 기존 Session ID를 대상으로 종료 이벤트를 발행한다.
 각 Instance는 자신이 보유한 SSE 연결 중 해당 Session ID와 연결된 Emitter를 찾아 종료한다.
 
@@ -48,37 +84,42 @@ Principal Index에서 userId의 기존 Session 조회
 
 ---
 
-## 6. 검증 시나리오
-<table header-row=\"true\">
+## 6. 주요 검증 시나리오
+
+<table header-row="true">
 <tr>
 <td>시나리오</td>
 <td>기대 결과</td>
+<td>실제 결과</td>
 </tr>
+
 <tr>
 <td>첫 로그인</td>
-<td>Session 1 생성</td>
+<td>새 Session 생성 및 인증 정보 저장</td>
+<td>통과</td>
 </tr>
+
 <tr>
-<td>다른 기기 로그인</td>
-<td>Session 1 무효화, Session 2 활성</td>
+<td>기존 Session이 있는 상태에서 재로그인</td>
+<td>현재 Session을 제외한 기존 Session 제거</td>
+<td>통과</td>
 </tr>
+
 <tr>
-<td>Session 1 API 요청</td>
-<td>401</td>
+<td>기존 Session 제거</td>
+<td>해당 Session ID의 SSE 종료 이벤트 발행</td>
+<td>통과</td>
 </tr>
+
 <tr>
-<td>Session 1 SSE</td>
-<td>종료</td>
-</tr>
-<tr>
-<td>Session 2 요청</td>
-<td>정상</td>
-</tr>
-<tr>
-<td>동시 로그인</td>
-<td>최종 활성 Session 1개 유지</td>
+<td>현재 로그인에 사용할 Session</td>
+<td>기존 Session 정리 과정에서 제거하지 않음</td>
+<td>통과</td>
 </tr>
 </table>
+
+동시에 발생하는 로그인 요청에 대한 원자적 단일 Session 보장은
+현재 구현의 검증 범위에 포함하지 않는다.
 
 ---
 
