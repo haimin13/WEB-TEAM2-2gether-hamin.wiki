@@ -21,10 +21,9 @@
 - [3.2 입찰 동시성 처리](실시간-경매-시스템-입찰-동시성-처리)
 - [3.3 Redis Lua 기반 원자적 입찰](실시간-경매-시스템-Redis-Lua-기반-원자적-입찰)
 - [3.4 Wallet / Wallet Hold 처리](실시간-경매-시스템-Wallet-Wallet-Hold-처리)
-- [3.5 Redis Stream 기반 데이터 영속화](실시간-경매-시스템-Redis-Stream-기반-데이터-영속화)
-- [3.6 Redis → MySQL Projection](실시간-경매-시스템-Redis-MySQL-Projection)
-- [3.7 Projection 장애 및 복구](실시간-경매-시스템-Projection-장애-및-복구)
-- [3.8 경매 종료 및 마감 임박 처리](실시간-경매-시스템-경매-종료-및-마감-임박-처리)
+- [3.5 Redis Stream 기반 데이터 영속화 및 Projection](실시간-경매-시스템-Redis-Stream-기반-데이터-영속화)
+- [3.6 Projection 장애 및 복구](실시간-경매-시스템-Projection-장애-및-복구)
+- [3.7 경매 종료 및 마감 임박 처리](실시간-경매-시스템-경매-종료-및-마감-임박-처리)
 
 ## 📡 4. 실시간 통신
 
