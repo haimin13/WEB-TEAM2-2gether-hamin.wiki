@@ -1,4 +1,4 @@
-# 12.2 Grafana Dashboard
+# 11.2 Grafana Dashboard
 
 ## 1. 개요 및 설계 철학
 기존에 5개(`01-load-test-overview`, `02-spring-http-jvm`, `03-infrastructure`, `04-mysql`, `05-auction-bid-wallet`)로 분산되어 있던 대시보드를 Google SRE의 **Four Golden Signals (Latency, Traffic, Errors, Saturation)** 프레임워크 기반 **단일 통합 Overview 대시보드**로 재구성했습니다.
