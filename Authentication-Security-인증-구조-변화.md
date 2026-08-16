@@ -36,7 +36,56 @@ Stateless를 위해 JWT를 선택했지만, 즉시 Revoke와 실시간 연결 �
 
 ---
 
-> 📷 **캡처/그래프 삽입 위치** — JWT에서 Redis Session으로 전환한 인증 흐름 비교 다이어그램을 넣어 주세요.
+```mermaid
+flowchart TB
+    subgraph JWT["JWT 기반 인증"]
+        J1["로그인"]
+        J2["Access Token 발급"]
+        J3["클라이언트가 Token 보관"]
+        J4["요청마다 JWT 자체 검증"]
+
+        J1 --> J2 --> J3 --> J4
+
+        J5["서버가 인증 상태를 직접 저장하지 않음"]
+        J6["Token 만료 전까지 기본적으로 유효"]
+        J7["즉시 로그아웃 / 강제 만료 필요"]
+        J8["Blacklist · Token Version 등<br/>별도 상태 저장소 필요"]
+        J9["개인화 SSE 종료도 별도 연결 제어 필요"]
+
+        J4 --> J5
+        J5 --> J6
+        J6 --> J7
+        J7 --> J8
+        J7 --> J9
+    end
+
+    JWT --> R["요구사항 변화<br/>단일 로그인 · 즉시 revoke · SSE 연결 종료"]
+
+    subgraph SESSION["Redis Session 기반 인증"]
+        S1["로그인"]
+        S2["Session 생성"]
+        S3["Redis에 Session 상태 저장"]
+        S4["클라이언트는 Session Cookie만 보유"]
+        S5["요청 시 Redis Session 조회"]
+
+        S1 --> S2 --> S3
+        S3 --> S4 --> S5
+
+        S6["서버가 인증 상태를 직접 관리"]
+        S7["기존 Session 즉시 삭제 가능"]
+        S8["계정별 활성 Session 조회 가능"]
+        S9["Session 종료 이벤트 전파"]
+        S10["기존 개인화 SSE 연결 종료"]
+
+        S5 --> S6
+        S6 --> S7
+        S6 --> S8
+        S7 --> S9 --> S10
+    end
+
+    R --> SESSION
+```
+
 
 ## 3. 요구사항 변화
 
