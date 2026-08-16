@@ -1,4 +1,4 @@
-# 12.1 Prometheus Metrics
+# 11.1 Prometheus Metrics
 
 ## 1. 개요 및 설계 원칙
 `WEB-TEAM2-2gether`의 메트릭 시스템은 Spring Boot Actuator와 Micrometer를 기반으로 구축되었으며, `/actuator/prometheus` 엔드포인트를 통해 프로메테우스가 주기적으로 스크랩합니다.
