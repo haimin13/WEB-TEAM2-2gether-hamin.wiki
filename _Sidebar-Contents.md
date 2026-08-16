@@ -38,14 +38,14 @@
 
 ## 🧠 5. Redis Architecture
 
-- [[5.1 Redis 도입 배경 - 실시간 상태 원장으로 사용한 이유|5.1 Redis 도입 배경 - 실시간 상태 원장으로 사용한 이유]]
-- [[5.2 Redis Key 설계|5.2 Redis Key 설계]]
-- [[5.3 Hash, ZSET, Stream 사용 전략|5.3 Hash, ZSET, Stream 사용 전략]]
-- [[5.4 Redis 상태 초기화|5.4 Redis 상태 초기화]]
-- [[5.5 Redis 비어 있을 때 상태 복원 & Redis 상태 사전 적재|5.5 Redis 비어 있을 때 상태 복원 & Redis 상태 사전 적재]]
-- [[5.6 Redis Stream → DB 반영과 누락 복구|5.6 Redis Stream → DB 반영과 누락 복구]]
-- [[5.7 TTL 정책|5.7 TTL 정책]]
-- [[5.8 Redis 장애 및 복구 전략|5.8 Redis 장애 및 복구 전략]]
+- [5.1 Redis 도입 배경 - 실시간 상태 원장으로 사용한 이유](5.1-Redis-도입-배경-실시간-상태-원장으로-사용한-이유)
+- [5.2 Redis Key 설계](5.2-Redis-Key-설계)
+- [5.3 Hash, ZSET, Stream 사용 전략](5.3-Hash-ZSET-Stream-사용-전략)
+- [5.4 Redis 상태 초기화](5.4-Redis-상태-초기화)
+- [5.5 Redis 비어 있을 때 상태 복원 & Redis 상태 사전 적재](5.5-Redis-비어-있을-때-상태-복원-&-Redis-상태-사전-적재)
+- [5.6 Redis Stream → DB 반영과 누락 복구](5.6-Redis-Stream-DB-반영과-누락-복구)
+- [5.7 TTL 정책](5.7-TTL-정책)
+- [5.8 Redis 장애 및 복구 전략](5.8-Redis-장애-및-복구-전략)
 
 ## 🚀 6. Performance
 
