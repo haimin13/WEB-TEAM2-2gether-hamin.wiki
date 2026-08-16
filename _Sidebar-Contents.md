@@ -49,25 +49,25 @@
 
 ## 🚀 6. Performance
 
-- [6.1 부하 테스트 전략](Performance-부하-테스트-전략)
-- [6.2 Redis 도입 전 Baseline](Performance-Redis-도입-전-Baseline)
-- [6.3 DB Lock / Connection Pool 병목](Performance-DB-Lock-Connection-Pool-병목)
-- [6.4 Bid Query Index 최적화](Performance-Bid-Query-Index-최적화)
-- [6.5 Redis Cold Seed N+1 개선](Performance-Redis-Cold-Seed-N-1-개선)
-- [6.6 Auction 목록 ZSET 최적화](Performance-Auction-목록-ZSET-최적화)
-- [6.7 SSE 병목 분석](Performance-SSE-병목-분석)
-- [6.8 Virtual Thread 성능 실험](Performance-Virtual-Thread-성능-실험)
-- [6.9 최종 성능 개선 결과](Performance-최종-성능-개선-결과)
+- [6.1 부하 테스트 전략](6.1-부하-테스트-전략)
+- [6.2 초기 부하 테스트와 Baseline 수립](6.2-초기-부하-테스트와-Baseline-수립)
+- [6.3 병목 분리 — SSE / DB Lock / Connection Pool](6.3-병목-분리-SSE-DB-Lock-Connection-Pool)
+- [6.4 SSE Fan-out 병목과 개선](6.4-SSE-Fan-out-병목과-개선)
+- [6.5 JVM Memory / Swap / GC 병목](6.5-JVM-Memory-Swap-GC-병목)
+- [6.6 Redis 기반 입찰 처리 전환](6.6-Redis-기반-입찰-처리-전환)
+- [6.7 Redis Read Path 최적화](6.7-Redis-Read-Path-최적화)
+- [6.8 9차 최종 부하 테스트](6.8-9차-최종-부하-테스트)
+- [6.9 최종 성능 개선 결과](6.9-최종-성능-개선-결과)
 
 ## 🔐 7. Authentication & Security
 
-- [7.1 인증 구조 변화](Authentication-Security-인증-구조-변화)
-- [7.2 JWT vs Session 비교](Authentication-Security-JWT-vs-Session)
-- [7.3 Redis Session 채택](Authentication-Security-Redis-Session-채택)
-- [7.4 CSRF 처리](Authentication-Security-CSRF-처리)
-- [7.5 세션 절대 수명](Authentication-Security-세션-절대-수명)
-- [7.6 단일 로그인](Authentication-Security-단일-로그인)
-- [7.7 Multi-instance Session / SSE 종료 전파](Authentication-Security-Multi-instance-Session-SSE-종료-전파)
+- [7.1 인증 구조 변화](7.1-인증-구조-변화)
+- [7.2 JWT vs Session 비교](7.2-JWT-vs-Session)
+- [7.3 Redis Session 채택](7.3-Redis-Session-채택)
+- [7.4 CSRF 처리](7.4-CSRF-처리)
+- [7.5 세션 절대 수명](7.5-세션-절대-수명)
+- [7.6 단일 로그인](7.6-단일-로그인)
+- [7.7 Multi-instance Session / SSE 종료 전파](7.7-Multi-instance-Session-SSE-종료-전파)
 
 ## 💾 8. Database & Data
 
