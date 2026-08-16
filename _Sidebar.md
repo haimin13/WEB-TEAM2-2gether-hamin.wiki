@@ -34,6 +34,7 @@
 - [4.5 SSE 재연결 및 Backoff](실시간-통신-SSE-재연결-및-Backoff)
 - [4.6 SSE Executor 구조](실시간-통신-SSE-Executor-구조)
 - [4.7 Virtual Thread와 동시성 제한](실시간-통신-Virtual-Thread와-동시성-제한)
+- [4.8 SSE 이벤트 순서·중복·유실처리·느린 구독자] (실시간-통신-SSE-이벤트-순서·중복·유실처리·느린-구독자)
 
 ## 🧠 5. Redis Architecture
 
