@@ -25,7 +25,7 @@ CREATE TABLE notification (
 );
 ```
 
-`id`는 `BIGINT`다 — 이벤트 하나가 여러 유저에게 fan-out되는 고빈도 쓰기 테이블이라 [8.1](8.1-MySQL-Schema.md)의 ID 타입 정책을 따른다.
+`id`는 `BIGINT`다 — 이벤트 하나가 여러 유저에게 fan-out되는 고빈도 쓰기 테이블이라 [8.1](Database-Data-MySQL-Schema)의 ID 타입 정책을 따른다.
 
 ```java
 public enum NotificationType {

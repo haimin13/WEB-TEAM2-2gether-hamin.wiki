@@ -1,6 +1,6 @@
 # 4.2 Auction SSE
 
-[4.1 SSE 도입 이유](4.1-SSE-도입-이유.md)에서 정리한 대로, 경매 목록·상세·대시보드는 로그인 여부와 무관한 공개 시세 데이터라 SSE 인증을 거치지 않는다.
+[4.1 SSE 도입 이유](실시간-통신-SSE-도입-이유)에서 정리한 대로, 경매 목록·상세·대시보드는 로그인 여부와 무관한 공개 시세 데이터라 SSE 인증을 거치지 않는다.
 
 ## 연결 계약
 
@@ -41,13 +41,13 @@ public void broadcast(AuctionStreamPayload event) {
 
 - payload는 JSON으로 **1회만 직렬화**해 모든 대상 emitter에 같은 문자열을 보낸다(fan-out마다 재직렬화하지 않음).
   - 단, `SseEventBuilder`는 emitter마다 새로 만든다 — `build()`가 내부 상태를 매번 변경하는 구조라 여러 emitter가 같은 인스턴스를 동시에 `send()` 하면 `ConcurrentModificationException`이 날 수 있기 때문이다.
-- 이벤트에는 단조 증가하는 SSE `id`를 부여한다. 프론트는 이 id로 도착 순서가 뒤바뀐 이전 이벤트를 버린다([4.8](4.8-SSE-이벤트-순서-중복-느린-구독자.md) 참고). 서버는 이벤트 이력이나 경매별 최신 상태를 저장하지 않으며 `Last-Event-ID`도 처리하지 않는다 — 재연결 후 최신성은 활성 화면의 REST refetch가 보장한다.
+- 이벤트에는 단조 증가하는 SSE `id`를 부여한다. 프론트는 이 id로 도착 순서가 뒤바뀐 이전 이벤트를 버린다([4.8](실시간-통신-SSE-이벤트-순서·중복·유실처리·느린-구독자) 참고). 서버는 이벤트 이력이나 경매별 최신 상태를 저장하지 않으며 `Last-Event-ID`도 처리하지 않는다 — 재연결 후 최신성은 활성 화면의 REST refetch가 보장한다.
 - 전송 실패(`IOException`/완료된 emitter 접근)는 해당 emitter만 제거하고 나머지 전송은 계속한다. completion/timeout/error 콜백은 emitter가 가진 모든 구독 auctionId에서 함께 제거한다.
-- `broadcast()`와 `heartbeat()`는 서로 다른 executor를 쓴다 — [4.6 SSE Executor 구조](4.6-SSE-Executor-구조.md) 참고.
+- `broadcast()`와 `heartbeat()`는 서로 다른 executor를 쓴다 — [4.6 SSE Executor 구조](실시간-통신-SSE-Executor-구조) 참고.
 
 ## Payload 3종
 
-`AuctionStreamPayload`(구 `AuctionPayload`)는 `AUCTION_CREATED`/`BID_PLACED`/`AUCTION_CLOSED` 3종 이벤트를 표현하는 sealed 계약이다. 공개 JSON은 snake_case, ID는 Integer, 가격/버전은 Long, 시각은 `Instant`다. 필드 상세는 [4.4 SSE 이벤트 계약](4.4-SSE-이벤트-계약.md) 참고.
+`AuctionStreamPayload`(구 `AuctionPayload`)는 `AUCTION_CREATED`/`BID_PLACED`/`AUCTION_CLOSED` 3종 이벤트를 표현하는 sealed 계약이다. 공개 JSON은 snake_case, ID는 Integer, 가격/버전은 Long, 시각은 `Instant`다. 필드 상세는 [4.4 SSE 이벤트 계약](실시간-통신-SSE-이벤트-계약) 참고.
 
 - `BidPlacedPayload`는 별도 outbid 이벤트를 만들지 않는다 — `previousBidderId`가 있으면 그 유저가 상회 입찰된 것으로 취급한다.
 - Redis 마감임박(`AUCTION_ENDING_STARTED`) 전이 시에도 `startPrice`/`currentPrice`/`bidIncrement`/`bidCount` 등 공통 필수 필드를 Redis state hash에서 채워 넣어 DB 프로필과 동일한 계약을 유지한다.
@@ -90,6 +90,6 @@ AuctionCommandService
 
 ## 지갑 개인화 SSE와의 경계
 
-로그인 유저의 지갑 잔액·홀드 변화는 경매 구독 여부와 무관하게 항상 반영돼야 한다. 과거 참여 경매를 전부 공개 스트림 구독 집합에 계속 추가하면 fan-out이 다시 커지므로, 지갑 상태는 이 공개 스트림이 아니라 별도 개인화 스트림(`/api/me/wallet/stream`)으로 분리했다 — [4.3 Notification/Wallet SSE](4.3-Notification-Wallet-SSE.md) 참고.
+로그인 유저의 지갑 잔액·홀드 변화는 경매 구독 여부와 무관하게 항상 반영돼야 한다. 과거 참여 경매를 전부 공개 스트림 구독 집합에 계속 추가하면 fan-out이 다시 커지므로, 지갑 상태는 이 공개 스트림이 아니라 별도 개인화 스트림(`/api/me/wallet/stream`)으로 분리했다 — [4.3 Notification/Wallet SSE](실시간-통신-Notification-Wallet-SSE) 참고.
 
 > 이 문서는 claude의 도움을 받아 작성되었습니다.

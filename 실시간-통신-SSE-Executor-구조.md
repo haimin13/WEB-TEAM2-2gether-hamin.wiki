@@ -21,7 +21,7 @@
 - **기본 프로필(`!sse-virtual-threads`)**: `SynchronousSseSendDispatcher`가 emitter별 send를 `broadcast()` 호출 스레드에서 그대로 실행한다. `broadcast()` 자체가 `@Async("auctionSseBroadcastTaskExecutor")`이므로, 이 경우 실제 send I/O는 `auctionSseTaskExecutor`가 아니라 **`auctionSseBroadcastTaskExecutor`**가 떠안는다. `auctionSseTaskExecutor`는 이 프로필에서 `heartbeat()`만 처리한다.
 - **`sse-virtual-threads` 프로필**: `PerConnectionSseSendDispatcher`가 emitter마다 독립 task로 쪼개 `auctionSseTaskExecutor`(가상 스레드)에 위임한다. 이때는 `auctionSseTaskExecutor`가 heartbeat와 emitter별 send를 **같이** 처리한다 — 공유 자원이 없는 전역 브로드캐스트라 커넥션 수만큼 task가 늘어나도 가상 스레드라 고갈 위험이 없다고 판단해 이렇게 뒀다.
 
-**왜 기본 프로필은 이걸 쪼개지 않고 그대로 두는가**: 세분화(emitter 1개당 독립 task)는 가상 스레드 전환과 항상 같은 프로필에서만 켠다. 지금의 bounded 플랫폼 스레드 풀(core 4/max 8/queue 2000)에 세분화만 얹으면, 실제 커넥션 수가 그 상한을 넘는 순간 `CountingCallerRunsPolicy`가 task를 제출한 스레드(`broadcast()`를 돌리는 `auctionSseBroadcastTaskExecutor` 스레드)에서 그대로 동기 실행시켜버려, 결국 한 스레드가 여러 emitter의 send를 순차 처리하는 지금과 같은 모양으로 되돌아간다 — 회귀만 생기고 얻는 게 없다. 자세한 내용은 [4.7](4.7-Virtual-Thread와-동시성-제한.md) 참고(Notification 쪽도 동일한 이유로 배치 단위 `@Async`를 유지한 채 디스패처만 분기한다).
+**왜 기본 프로필은 이걸 쪼개지 않고 그대로 두는가**: 세분화(emitter 1개당 독립 task)는 가상 스레드 전환과 항상 같은 프로필에서만 켠다. 지금의 bounded 플랫폼 스레드 풀(core 4/max 8/queue 2000)에 세분화만 얹으면, 실제 커넥션 수가 그 상한을 넘는 순간 `CountingCallerRunsPolicy`가 task를 제출한 스레드(`broadcast()`를 돌리는 `auctionSseBroadcastTaskExecutor` 스레드)에서 그대로 동기 실행시켜버려, 결국 한 스레드가 여러 emitter의 send를 순차 처리하는 지금과 같은 모양으로 되돌아간다 — 회귀만 생기고 얻는 게 없다. 자세한 내용은 [4.7](실시간-통신-Virtual-Thread와-동시성-제한) 참고(Notification 쪽도 동일한 이유로 배치 단위 `@Async`를 유지한 채 디스패처만 분기한다).
 
 ## 히스토리 1 — origin과 fan-out 분리 (#239/#305)
 

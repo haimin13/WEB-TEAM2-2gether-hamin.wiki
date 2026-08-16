@@ -1,6 +1,6 @@
 # 8.5 Order
 
-`orders` 테이블 하나로 낙찰 후 거래를 표현한다 — 배송/반품/수수료는 2단계로 미뤄진 범위 밖 기능이다.
+`orders` 테이블 하나로 낙찰 후 거래를 표현한다
 
 ## 스키마
 
@@ -44,9 +44,5 @@ public enum OrderStatus { PENDING_CONFIRM, COMPLETED, CANCELLED }
 ## 판매자 유찰 탭 — Order 없이 별도 조회
 
 유찰(낙찰자 없음) 경매는 `createFromAuctionClosed`가 `winnerId == null`이면 즉시 리턴해 애초에 `orders` row를 만들지 않는다. 그래서 판매자가 "내 유찰 목록"을 볼 방법이 없었는데, `orders` 테이블과 무관한 별도 엔드포인트 `GET /api/auctions/mine/failed`(`auctions.status = FAILED` 기준)를 추가해 프론트 주문 탭에 읽기 전용 "유찰" 섹션으로 노출했다 — 대응할 Order row가 없으니 버튼 액션도 없다.
-
-## 왜 `deliveries`/`returns`/`fee` 테이블이 없는가 — 의도된 범위 축소(2단계 보류)
-
-`notes/erd-review.md`는 초기에 `returns.order_id → orders.id`처럼 FK로 연결된 별도 배송/반품 테이블(슈퍼타입-서브타입이 아니라 1:0..1 후속 이벤트)과 수수료 마스터 테이블(`fee`)을 제안했다. 하지만 `notes/order-domain-design.md`가 명시적으로 "1단계"(구현)와 "2단계"(배송지 확인 → 발송 → 배송조회 → 수령확인 → 반품, 보류)를 나눴고, **1단계는 `Delivery`/`Return`/`Fee` 엔티티와 `deliveries`/`returns`/`fee` 테이블, `orders.address_id`/`shipment_deadline`/`confirm_deadline` 컬럼을 명시적으로 제외**한다. 즉 오류나 누락이 아니라, "구매확정 → 판매자 전액 정산" / "취소 → 구매자 전액 환불"이라는 두 종단 액션만 우선 구현하고 배송·반품·수수료·자동확정 스케줄러는 전부 2단계로 미룬 의도된 축소다. 그래서 최종 스키마는 `orders.status` 하나로 전체(축소된) 생명주기를 표현한다.
 
 > 이 문서는 claude의 도움을 받아 작성되었습니다.

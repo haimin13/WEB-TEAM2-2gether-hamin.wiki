@@ -35,7 +35,7 @@ EXPLAIN SELECT * FROM bids WHERE auction_id = ?
 
 `Bid.markOutbid()`/`markWon()` 로직상 `status='LEADING'`인 row는 경매당 항상 0개 아니면 1개다 — 그래서 정렬 자체보다 "동등 조건에 인덱스가 없어 정렬할 필요조차 없는 후보를 긁어모으는 것"이 근본 원인이었다. 이 쿼리는 `auctions FOR UPDATE` 락을 쥔 트랜잭션 안에서 실행되므로, 이 지연은 곧 락 보유 시간 증가로 이어져 다른 요청의 대기를 늘렸다.
 
-인덱스 적용 후 재검증에서는 HikariCP 고갈이 사라지고 MySQL CPU가 크게 낮아졌으며, 안전 처리량 상한도 크게 올라갔다. 이후 병목은 DB가 아니라 backend CPU(SSE 브로드캐스트)로 넘어갔다 — [6.7 SSE 병목 분석](6.7-SSE-병목-분석.md) 참고.
+인덱스 적용 후 재검증에서는 HikariCP 고갈이 사라지고 MySQL CPU가 크게 낮아졌으며, 안전 처리량 상한도 크게 올라갔다. 이후 병목은 DB가 아니라 backend CPU(SSE 브로드캐스트)로 넘어갔다 — [6.7 SSE 병목 분석](Performance-SSE-병목-분석) 참고.
 
 기존 `idx_bids_auction_price(auction_id, bid_price)`는 이 두 인덱스 도입 후 안 쓰이게 되어 제거했다 — `bid_price`는 결과가 어차피 0~1건이라 정렬 컬럼으로 인덱스에 넣을 이유가 없었다.
 
@@ -51,7 +51,7 @@ EXPLAIN SELECT * FROM bids WHERE auction_id = ?
 
 `item_id` 없이 넓은 날짜 범위만 걸면(시장 전체 집계 패턴) 옵티마이저가 인덱스 대신 풀스캔을 택한다 — 이 테이블의 데이터는 날짜가 거의 고르게 분포돼 있어, 한 달 범위가 사실상 테이블 전체에 가깝기 때문이다. 인덱스 설계가 잘못된 게 아니라, "날짜 범위가 테이블 대부분을 차지하는 조회"에는 애초에 안 맞는 쓰임이라는 뜻이다.
 
-`item_id` 동등 조건을 함께 걸면(카드 상세의 최근 30일 조회) 곧바로 `(item_id, statistics_date)` 유니크 인덱스로 좁혀진다 — 이 인덱스가 실제로 겨냥한 쓰임이다. 홈 화면의 시장 전체 집계는 애초에 `item_id`가 없는 별도 테이블(`market_daily_statistics`, [8.6](8.6-Card-Statistics.md))로 분리돼 있어 이 문제를 피해간다.
+`item_id` 동등 조건을 함께 걸면(카드 상세의 최근 30일 조회) 곧바로 `(item_id, statistics_date)` 유니크 인덱스로 좁혀진다 — 이 인덱스가 실제로 겨냥한 쓰임이다. 홈 화면의 시장 전체 집계는 애초에 `item_id`가 없는 별도 테이블(`market_daily_statistics`, [8.6](Database-Data-Card-Statistics))로 분리돼 있어 이 문제를 피해간다.
 
 ## notification — 복구 배치의 배치 존재 확인
 
@@ -66,7 +66,7 @@ EXPLAIN SELECT * FROM bids WHERE auction_id = ?
 5. **`EXPLAIN`의 `rows`/`Extra` 변화를 개선 전후 비교 지표로 삼는다**, 추측으로 인덱스를 추가하지 않는다.
 6. **인덱스가 있어도 옵티마이저가 항상 쓰는 건 아니다** — `status IN (...)`처럼 여러 값에 걸친 조건, 테이블 대부분을 차지하는 범위 조회처럼 선택도가 낮으면 인덱스를 건너뛰거나 filesort가 남을 수 있다.
 7. **불필요해진 인덱스는 정리한다** — 새 인덱스가 기존 인덱스를 완전히 대체하면 쓰기 비용/유지비 절감을 위해 제거한다.
-8. **선두 컬럼이 같은 유니크 인덱스와 단일 컬럼 인덱스가 공존하면, 단일 컬럼 인덱스는 실제로 거의 선택되지 않을 수 있다** — `auctions`/`notification`에서 각각 실측으로 확인된 패턴([8.3](8.3-Auction-Bid.md), [8.7](8.7-Notification.md) 참고). 인덱스를 추가했다고 그 인덱스가 쓰인다는 보장은 없다.
+8. **선두 컬럼이 같은 유니크 인덱스와 단일 컬럼 인덱스가 공존하면, 단일 컬럼 인덱스는 실제로 거의 선택되지 않을 수 있다** — `auctions`/`notification`에서 각각 실측으로 확인된 패턴([8.3](Database-Data-Auction-Bid), [8.7](Database-Data-Notification) 참고). 인덱스를 추가했다고 그 인덱스가 쓰인다는 보장은 없다.
 
 ## 도메인별 복합 인덱스 요약
 

@@ -1,12 +1,12 @@
 # 4.7 Virtual Thread와 동시성 제한
 
-이슈 #362(가상 스레드 전환), #495/#496(동시성 캡). [4.6 SSE Executor 구조](4.6-SSE-Executor-구조.md)에서 다룬 fan-out 계열 executor(`auctionSseTaskExecutor`, `notificationFanOutTaskExecutor`)를 대상으로 한다.
+이슈 #362(가상 스레드 전환), #495/#496(동시성 캡). [4.6 SSE Executor 구조](실시간-통신-SSE-Executor-구조)에서 다룬 fan-out 계열 executor(`auctionSseTaskExecutor`, `notificationFanOutTaskExecutor`)를 대상으로 한다.
 
 ## 왜 가상 스레드인가
 
 Notification의 fan-out(`notificationFanOutTaskExecutor`)과 Auction의 브로드캐스트(`auctionSseTaskExecutor`)는 공유 자원(DB 등) 없이 순수 네트워크 send만 하는 워크로드다. `emitter.send()`는 블로킹 I/O이고, Tomcat 10.1+/JDK 21 조합에서는 블로킹 I/O가 가상 스레드 park를 지원하므로 이런 워크로드에는 실질적인 이득이 있다.
 
-기본 프로필에서 느린 구독자 하나가 다른 구독자의 전송까지 지연시키는 트레이드오프는 [4.8](4.8-SSE-이벤트-순서-중복-느린-구독자.md) 참고. **세분화(유저/커넥션 1개당 독립 task)와 가상 스레드 전환(캡 제거)은 반드시 같은 PR에서 함께 반영해야 한다** — 지금의 bounded pool(core 4/max 8/queue 2000)에 세분화만 얹으면, 실제 유저·커넥션 수가 그 상한을 넘는 순간 `CountingCallerRunsPolicy`가 task를 제출한 스레드(Redis 구독 스레드 등)에서 동기 실행시켜버려 그 인스턴스의 메시지 처리 전체가 느린 클라이언트에 막히는 회귀가 생긴다.
+기본 프로필에서 느린 구독자 하나가 다른 구독자의 전송까지 지연시키는 트레이드오프는 [4.8](실시간-통신-SSE-이벤트-순서·중복·유실처리·느린-구독자) 참고. **세분화(유저/커넥션 1개당 독립 task)와 가상 스레드 전환(캡 제거)은 반드시 같은 PR에서 함께 반영해야 한다** — 지금의 bounded pool(core 4/max 8/queue 2000)에 세분화만 얹으면, 실제 유저·커넥션 수가 그 상한을 넘는 순간 `CountingCallerRunsPolicy`가 task를 제출한 스레드(Redis 구독 스레드 등)에서 동기 실행시켜버려 그 인스턴스의 메시지 처리 전체가 느린 클라이언트에 막히는 회귀가 생긴다.
 
 ## 프로필 — `sse-virtual-threads`
 

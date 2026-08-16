@@ -1,6 +1,6 @@
 # 8.3 Auction / Bid
 
-`auctions`/`bids`/`images`/`auto_bid_contracts`/`timeline_events` 다섯 테이블로 구성된다.
+`auctions`/`bids`/`images`/`timeline_events` 네 테이블로 구성된다.
 
 ## 엔티티 — 낙관적 락 대신 애플리케이션 버전 관리
 
@@ -20,7 +20,7 @@ public enum BidStatus { LEADING, OUTBID, WON, CANCELLED }
 
 `Bid.leading()`으로 생성되고, 새 최고 입찰이 들어오면 `markOutbid()`(LEADING→OUTBID), 마감 시 현재 리더만 `markWon()`(LEADING→WON, 리더가 아니면 예외)으로 전이한다. `findByIdForUpdate`는 PK로 단일 row만 잠근다 — 인덱스나 테이블 전체로 락이 새지 않는다.
 
-`Auction`은 `closeTime`(실제 마감 시각)과 별도로 `estimatedCloseTime`(원래 예정 마감 시각)을 둔다 — 아래 ENDING 전환에서 실제 마감이 랜덤하게 뒤로 밀려도, 클라이언트에는 "원래 몇 시에 끝날 예정이었는지"를 그대로 보여주기 위해서다([4.4](4.4-SSE-이벤트-계약.md) 참고).
+`Auction`은 `closeTime`(실제 마감 시각)과 별도로 `estimatedCloseTime`(원래 예정 마감 시각)을 둔다 — 아래 ENDING 전환에서 실제 마감이 랜덤하게 뒤로 밀려도, 클라이언트에는 "원래 몇 시에 끝날 예정이었는지"를 그대로 보여주기 위해서다([4.4](실시간-통신-SSE-이벤트-계약) 참고).
 
 ## OPEN → ENDING 전환 — 안티스나이핑 윈도우
 
@@ -63,17 +63,11 @@ public enum BidStatus { LEADING, OUTBID, WON, CANCELLED }
 
 두 방식 모두 "여러 지갑을 다룰 땐 항상 작은 userId부터"라는 같은 불변식을 다른 형태로 구현한 것이다 — 회귀 테스트로 강제한다.
 
-## `auto_bid_contracts` — 스키마만 있고 코드는 없는 예약 테이블
-
-`(user_id, auction_id, max_price, bid_unit, finish_time)` 구조로 자동입찰(대리입찰) 기능을 위해 준비된 테이블이지만, 현재 이 테이블을 참조하는 엔티티/리포지토리/서비스/컨트롤러가 전혀 없다. `Bid`/`Auction`에도 이 테이블을 향한 FK나 필드가 없고, 입찰 실행 경로(`DbBidExecutor`/`RedisBidExecutor`) 어디에서도 읽지 않는다 — 유니크 제약과 인덱스까지 갖춘 스키마는 완결돼 있지만, 그걸 태우는 쿼리만 아직 코드에 없는 상태다.
-
 ## `timeline_events` — Redis Stream 프로젝션의 durable 로그
 
 `redis` 프로필에서 입찰/지갑/주문 수락과 경매 마감/ENDING 전환은 먼저 Redis Lua 스크립트에서 원자적으로 처리되고, 같은 스크립트가 그 이벤트를 전역 Redis Stream(`event:timeline`)에 `XADD`한다. HTTP 응답은 이 Lua 호출(Redis 상태 반영 + XADD) 성공 시점에 반환된다 — **Redis가 실시간 소스**이고, MySQL은 단일 컨슈머(`auction-timeline-persistence` 컨슈머 그룹, Redis 리더 락으로 인스턴스 1개만 소비)가 순서대로 반영하는 비동기 프로젝션 대상이다.
 
-`timeline_events`는 이 컨슈머의 inbox/outbox 성격 durability 테이블이다 — 스트림 엔트리를 별도 `REQUIRES_NEW` 트랜잭션으로 먼저 `PENDING` 기록한 뒤, 실제 도메인 테이블(auctions/bids/wallet_holds/orders) 반영 트랜잭션을 실행하고, 성공하면 `PROCESSED`, 실패하면 `ERROR`+`failure_message`로 갱신한다. `attempt_count`/`last_attempt_at`은 재시도마다 갱신되고, 운영자가 `ERROR` row를 `PENDING`으로 되돌려(`requeueForProjection`) 재처리를 트리거할 수 있다. `stream_id` UNIQUE 제약이 Redis의 at-least-once 재전달로 인한 중복 삽입을 막고, `auctions.last_bid_event_version`이 그보다 한 단계 더(오래된/역전된 이벤트에 대한) 방어선이다.
-
-**재시도 정책은 아직 완전히 확정되지 않았다**: 현재는 실패를 `ERROR`로 기록하고 ACK하지 않아 Redis PEL에 남겨 유휴 시간이 지나면 다시 `claim`해 재수확하는 방식("일괄 자동 재시도")이고, 재시도 횟수 상한은 없다 — 일시적 실패와 영구적 실패를 구분해 재시도 횟수를 제한하는 방식으로의 전환은 열린 논의로 남아있다.
+`timeline_events`는 이 컨슈머의 inbox/outbox 성격 durability 테이블이다 — 스트림 엔트리를 별도 `REQUIRES_NEW` 트랜잭션으로 먼저 `PENDING` 기록한 뒤, 실제 도메인 테이블(auctions/bids/wallet_holds/orders) 반영 트랜잭션을 실행하고, 성공하면 `PROCESSED`, 실패하면 `ERROR`+`failure_message`로 갱신한다. `attempt_count`/`last_attempt_at`은 재시도마다 갱신되고, 운영자가 `ERROR` row를 `PENDING`으로 되돌려(`requeueForProjection`) 재처리를 트리거할 수 있다. `stream_id` UNIQUE 제약이 Redis의 at-least-once 재전달로 인한 중복 삽입을 막고, `auctions.last_bid_event_version`이 그보다 한 단계 더(오래된/역전된 이벤트에 대한) 방어선이다. 실패는 `ERROR`로 기록하고 ACK하지 않아 Redis PEL에 남겨 유휴 시간이 지나면 다시 `claim`해 재수확한다.
 
 ## 멱등성 — `bids`/`auctions`의 idempotency key
 
@@ -89,7 +83,7 @@ public enum BidStatus { LEADING, OUTBID, WON, CANCELLED }
 
 **단일 컬럼 인덱스가 항상 쓰이는 건 아니다**: `idx_auctions_user_id`는 `user_id`로 시작하는 유니크 인덱스(`uk_auctions_user_idempotency`)와 선두 컬럼이 겹치는데, "내 경매 목록"처럼 `user_id`만으로 조회하면 옵티마이저가 단일 컬럼 인덱스 대신 그 유니크 인덱스를 고르는 경우가 있다 — `idx_bids_user_id`는 같은 상황에서도 그대로 선택된다. 통계/카디널리티에 따라 갈릴 수 있다는 뜻이라, "인덱스가 있으니 반드시 그 인덱스로 탄다"고 단정할 수 없다.
 
-## 인덱스 (요약, 상세는 [8.8](8.8-Index-설계.md))
+## 인덱스 (요약, 상세는 [8.8](Database-Data-Index-설계))
 
 - `idx_auctions_status_close_time (status, close_time)` — 마감 스케줄러의 due-auction 스캔 및 다음 타이머 대상 조회.
 - `idx_auctions_status_open_time_id`/`idx_auctions_status_bid_count_id`/`idx_auctions_status_current_price` — 상태 필터 + 각각 최신순/인기순/가격순 목록 조회.

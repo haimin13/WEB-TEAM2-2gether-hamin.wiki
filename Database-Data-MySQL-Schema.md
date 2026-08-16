@@ -15,7 +15,7 @@
 | 알림 | `notification` |
 | 주문 | `orders` |
 
-도메인별 상세는 [8.2 주요 도메인 모델](8.2-주요-도메인-모델.md) 이하 각 절 참고.
+도메인별 상세는 [8.2 주요 도메인 모델](Database-Data-주요-도메인-모델) 이하 각 절 참고.
 
 ## ID 타입 정책 — `notes/erd-review.md`에서 확정된 규칙
 
@@ -34,7 +34,7 @@ Unsigned 타입은 쓰지 않는다 — JPA/Hibernate가 Java `int`/`long`(항�
 
 ## 멱등성(idempotency) 컬럼 패턴
 
-`auctions`/`bids`에 `idempotency_key VARCHAR(64)`(ascii/ascii_bin) + `idempotency_request_hash CHAR(64)`가 반복되는 패턴으로 들어가 있고, 각각 유니크 제약(`uk_auctions_user_idempotency (user_id, idempotency_key)`, `uk_bids_user_auction_idempotency (user_id, auction_id, idempotency_key)`)으로 묶여 있다 — 네트워크 재시도로 같은 요청이 중복 도착해도 같은 키면 같은 결과를 반환하고, DB에는 한 번만 반영되게 하는 장치다. 상세는 [8.3 Auction/Bid](8.3-Auction-Bid.md) 참고.
+`auctions`/`bids`에 `idempotency_key VARCHAR(64)`(ascii/ascii_bin) + `idempotency_request_hash CHAR(64)`가 반복되는 패턴으로 들어가 있고, 각각 유니크 제약(`uk_auctions_user_idempotency (user_id, idempotency_key)`, `uk_bids_user_auction_idempotency (user_id, auction_id, idempotency_key)`)으로 묶여 있다 — 네트워크 재시도로 같은 요청이 중복 도착해도 같은 키면 같은 결과를 반환하고, DB에는 한 번만 반영되게 하는 장치다. 상세는 [8.3 Auction/Bid](Database-Data-Auction-Bid) 참고.
 
 ## Redis 프로젝션 연동 컬럼 패턴
 
@@ -48,7 +48,7 @@ Redis를 소스로 두고 MySQL을 프로젝션 대상으로 쓰는 테이블들
 | `point_records` | `event_id BINARY(16) UNIQUE` | 포인트 변동 이벤트 재생 시 중복 반영 방지 |
 | `timeline_events` | `stream_id VARCHAR(64) UNIQUE`, `projection_status`, `attempt_count`, `last_attempt_at` | Redis Stream → MySQL 프로젝션 자체의 처리 로그(재시도/실패 추적) |
 
-상세 흐름은 [8.9 Redis ↔ MySQL 정합성](8.9-Redis-MySQL-정합성.md) 참고.
+상세 흐름은 [8.9 Redis ↔ MySQL 정합성](Database-Data-Redis-MySQL-정합성) 참고.
 
 ## 스케줄러 인프라 — `shedlock`
 

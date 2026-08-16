@@ -10,11 +10,9 @@
 
 **초기 ERD 제안과의 차이**: `erd-review.md`는 단일 `grade` 컬럼을 `grade_type`/`grade_value`/`psa_cert_number`/`population` 4개로 쪼개자고 제안했지만, 최종 스키마는 여전히 단일 `psa_grade VARCHAR(15)` 컬럼 하나만 갖는다 — 4컬럼 분리는 적용되지 않았다. 자가등급은 `auctions.self_grade`에, population은 저장 컬럼 없이 요청 시점에 계산된다.
 
-## PSA 인증 — 두 개의 서로 다른 시도
+## PSA 인증 — Fixture 기반 조회
 
-**실제 PSA Open API 연동(스코프 제외, 2026-08-09)**: 설계까지 진행했으나 실제 PSA API가 유료 구독이 필요해 기능 자체를 하지 않기로 결정하고 브랜치를 폐기했다. 
-
-**Fixture 기반 조회(구현·유지, 이후 추가)**: 이후 더 작은 범위로 다시 구현했다 — 실제 API 없이도 판매 등록 폼에서 "그럴듯한" 인증번호를 입력하면 카드 정보(이름/세트/등급/발행년도/카드번호)를 자동 채워주는 기능이다. `psa_certification_fixtures(certification_number UNIQUE, item_id → card_metadata)`는 등급/population 등 자체 컬럼을 갖지 않는다 — 항상 `card_metadata.psa_grade`를 그대로 참조해서, 응답이 카탈로그 등급이나 `AuctionCommandService`의 검증 로직과 어긋날 수 없게 설계했다. `population`은 저장하지 않고 인증번호의 결정적 해시로 매번 계산한다. 즉 **일반/구독 기반 PSA 조회는 취소됐지만, 이 fixture 기반 데모 조회 기능은 현재도 살아있는 코드**다
+실제 API 없이도 판매 등록 폼에서 인증번호를 입력하면 카드 정보(이름/세트/등급/발행년도/카드번호)를 자동 채워주는 기능이다. `psa_certification_fixtures(certification_number UNIQUE, item_id → card_metadata)`는 등급/population 등 자체 컬럼을 갖지 않는다 — 항상 `card_metadata.psa_grade`를 그대로 참조해서, 응답이 카탈로그 등급이나 `AuctionCommandService`의 검증 로직과 어긋날 수 없게 설계했다. `population`은 저장하지 않고 인증번호의 결정적 해시로 매번 계산한다.
 
 ## 시세 통계 3계층
 
@@ -26,7 +24,7 @@
 
 **어떤 화면이 무엇을 읽는가**: 카드 목록/상세 요약 헤더 → `item_statistics`. 카드 상세 가격 그래프(일별 히스토리) → `item_daily_statistics`. 홈 "가격 변동 TOP5" → `item_daily_statistics`(최근 두 유효 거래일 비교, `latest_price`가 null/0인 날은 제외하고 `average_price`로 대체하지 않음). 홈 "최근 30일 경매가·입찰량" → `market_daily_statistics`. 홈 "경매 인사이트"는 통계 테이블을 전혀 거치지 않고 `auctions`를 실시간으로 직접 집계 조회한다(`AuctionInsightQueryRepository.aggregateOpenAuctionInsight()`) — 실시간성이 필요해 배치 대상에서 제외됐다. 대상은 `status = OPEN AND estimatedCloseTime > now`뿐이다(`ENDING`은 제외) — 전체 경매 수, 시작가 대비 오른 경매 수/평균 상승률, 입찰이 하나라도 있는 경매 수 4개를 한 쿼리로 집계한다.
 
-`item_id` 없이 넓은 날짜 범위만으로 `item_daily_statistics`를 조회하면(시장 전체 집계 쪽 패턴) 옵티마이저가 인덱스 대신 풀스캔을 택한다 — 날짜 범위가 테이블 대부분을 차지해서다. `item_id`를 함께 걸면(카드 상세 쪽 패턴) 곧바로 `uk_item_daily_statistics_item_date`로 좁혀진다. 상세는 [8.8](8.8-Index-설계.md) 참고.
+`item_id` 없이 넓은 날짜 범위만으로 `item_daily_statistics`를 조회하면(시장 전체 집계 쪽 패턴) 옵티마이저가 인덱스 대신 풀스캔을 택한다 — 날짜 범위가 테이블 대부분을 차지해서다. `item_id`를 함께 걸면(카드 상세 쪽 패턴) 곧바로 `uk_item_daily_statistics_item_date`로 좁혀진다. 상세는 [8.8](Database-Data-Index-설계) 참고.
 
 ## 배치 — 새벽 00:10 KST, ShedLock으로 중복 실행 방지
 
@@ -36,7 +34,6 @@
 ```
 
 앱 시작 시(`ApplicationReadyEvent`) 캐치업 실행도 **같은 락 이름**을 공유한다 — 재시작 캐치업과 다른 인스턴스의 00:10 크론이 겹쳐도 이중 실행되지 않게 하려는 의도다. 캐치업은 `market_daily_statistics`의 마지막 날짜+1부터 어제까지 하루씩 순회하며 실행하고, 실패하면 그 지점에서 멈춰 다음 실행이 그 날짜부터 다시 시도한다. 하루치 집계(`aggregate(date)`)는 4단계: `item_daily_statistics` upsert → `market_daily_statistics` upsert → `item_statistics`의 30일 롤링 재계산(`date-29`~`date`) → 일/주/월 변동률 재계산(`date-1`/`date-7`/`date-30` 대비). 날짜 경계는 전부 `Asia/Seoul` 기준이고, 미확정인 "오늘"은 항상 집계 대상에서 제외한다.
-
 
 ## 인덱스
 

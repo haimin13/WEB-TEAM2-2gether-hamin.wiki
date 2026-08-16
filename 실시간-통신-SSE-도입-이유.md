@@ -12,7 +12,7 @@
 | WebSocket | 미채택 | 양방향 통신을 지원하지만, 입찰 자체는 기존 POST로 충분해 양방향 채널을 쓸 이유가 없다. `spring-websocket`/STOMP 등 추가 의존성도 필요 |
 | SSE | **채택** | Spring 내장 `SseEmitter`로 추가 의존성 없음. 브라우저 `EventSource`가 재연결을 기본 지원. 기존 HTTP 인프라(ALB/Nginx)를 그대로 통과 |
 
-목록/대시보드 화면의 구독 전략도 함께 검토했다. 처음엔 개발 편의를 위해 필터링 없는 **전역 브로드캐스트**로 시작했고(스크롤할 때마다 화면에 보이는 경매만 재구독하는 구현이 초기엔 부담이었음), 이후 연결·이벤트 수가 늘면서 실제로 [선택적 구독 구조(4.2 참고)](4.2-Auction-SSE.md)로 개선했다.
+목록/대시보드 화면의 구독 전략도 함께 검토했다. 처음엔 개발 편의를 위해 필터링 없는 **전역 브로드캐스트**로 시작했고(스크롤할 때마다 화면에 보이는 경매만 재구독하는 구현이 초기엔 부담이었음), 이후 연결·이벤트 수가 늘면서 실제로 [선택적 구독 구조(4.2 참고)](실시간-통신-Auction-SSE)로 개선했다.
 
 ## 2. 인스턴스 간 이벤트 릴레이 — 처음엔 불필요, 나중에 Redis Pub/Sub
 
@@ -26,7 +26,7 @@
 
 이 결정에 따라 초기엔 `global.realtime` 같은 공용 릴레이 모듈을 만들지 않고, 경매/대시보드와 알림 각각의 담당 영역이 자기 패키지 안에서 로컬 emitter 레지스트리만 관리했다.
 
-이후 서버 인스턴스를 다중화할 계획이 세워지면서(이벤트를 처리한 인스턴스와 클라이언트가 연결된 인스턴스가 달라질 수 있음), Redis Pub/Sub 기반으로 전환했다 — 경매 스트림, 알림 push, 지갑 push, 세션 종료 전파까지 채널이 하나씩 늘었다([4.2](4.2-Auction-SSE.md)/[4.3](4.3-Notification-Wallet-SSE.md) 참고). 로컬 개발이나 Redis 없는 환경을 위해 `local-sse` 프로필로 로컬 직접 전달 경로도 병존시켰다 — 두 경로 모두 emitter 레지스트리·인덱싱·payload 사전 직렬화 계약은 동일하게 공유한다.
+이후 서버 인스턴스를 다중화할 계획이 세워지면서(이벤트를 처리한 인스턴스와 클라이언트가 연결된 인스턴스가 달라질 수 있음), Redis Pub/Sub 기반으로 전환했다 — 경매 스트림, 알림 push, 지갑 push, 세션 종료 전파까지 채널이 하나씩 늘었다([4.2](실시간-통신-Auction-SSE)/[4.3](실시간-통신-Notification-Wallet-SSE) 참고). 로컬 개발이나 Redis 없는 환경을 위해 `local-sse` 프로필로 로컬 직접 전달 경로도 병존시켰다 — 두 경로 모두 emitter 레지스트리·인덱싱·payload 사전 직렬화 계약은 동일하게 공유한다.
 
 ## 3. SSE 인증 — 처음엔 1회용 티켓, 최종은 세션 쿠키
 
@@ -53,14 +53,14 @@ SSE/입찰 처리와 관련된 프로필은 서로 독립적으로 조합 가능
 
 | 프로필 | 기본값 | 켜면 | 상세 |
 |---|---|---|---|
-| `redis` | 꺼짐(`!redis`, DB 락 기반 입찰 처리) | 입찰 수락을 Lua로 원자 처리, MySQL은 비동기 프로젝션 대상 | [8.9](8.9-Redis-MySQL-정합성.md) |
-| `local-sse` | 꺼짐(Redis Pub/Sub 릴레이) | 인스턴스 간 릴레이 없이 로컬 emitter에 직접 전달(단일 인스턴스 개발용) | [4.2](4.2-Auction-SSE.md), [4.3](4.3-Notification-Wallet-SSE.md) |
-| `sse-virtual-threads` | 꺼짐(플랫폼 스레드 풀) | SSE fan-out(브로드캐스트/push)을 가상 스레드로 처리 | [4.7](4.7-Virtual-Thread와-동시성-제한.md) |
+| `redis` | 꺼짐(`!redis`, DB 락 기반 입찰 처리) | 입찰 수락을 Lua로 원자 처리, MySQL은 비동기 프로젝션 대상 | [8.9](Database-Data-Redis-MySQL-정합성) |
+| `local-sse` | 꺼짐(Redis Pub/Sub 릴레이) | 인스턴스 간 릴레이 없이 로컬 emitter에 직접 전달(단일 인스턴스 개발용) | [4.2](실시간-통신-Auction-SSE), [4.3](실시간-통신-Notification-Wallet-SSE) |
+| `sse-virtual-threads` | 꺼짐(플랫폼 스레드 풀) | SSE fan-out(브로드캐스트/push)을 가상 스레드로 처리 | [4.7](실시간-통신-Virtual-Thread와-동시성-제한) |
 
 세 프로필은 서로 다른 관심사를 토글한다 — `redis`는 "입찰 판단을 어디서 하는지", `local-sse`는 "SSE 이벤트를 인스턴스 간에 어떻게 전달하는지", `sse-virtual-threads`는 "SSE 전송 자체를 어떤 스레드로 하는지"다. 그래서 8가지 조합이 전부 유효하다(예: DB 입찰 + Redis 릴레이 + 가상 스레드 fan-out도 가능).
 
 ## 결론
 
-SSE를 채택한 근거(폴링 대비 실시간성, WebSocket 대비 단순성)는 프로젝트 내내 바뀌지 않았지만, 그 위의 두 축 — **인스턴스 간 릴레이**(로컬 전용 → Redis Pub/Sub)와 **인증 방식**(JWT 티켓 → 세션 쿠키) — 은 서비스 규모와 요구사항 변화에 따라 재검토되어 지금의 구조로 수렴했다. 이후 절들은 이 최종 구조를 기준으로 도메인별 구현([4.2 Auction SSE](4.2-Auction-SSE.md), [4.3 Notification/Wallet SSE](4.3-Notification-Wallet-SSE.md))과 공통 인프라([4.6 SSE Executor 구조](4.6-SSE-Executor-구조.md), [4.7 Virtual Thread와 동시성 제한](4.7-Virtual-Thread와-동시성-제한.md))를 다룬다.
+SSE를 채택한 근거(폴링 대비 실시간성, WebSocket 대비 단순성)는 프로젝트 내내 바뀌지 않았지만, 그 위의 두 축 — **인스턴스 간 릴레이**(로컬 전용 → Redis Pub/Sub)와 **인증 방식**(JWT 티켓 → 세션 쿠키) — 은 서비스 규모와 요구사항 변화에 따라 재검토되어 지금의 구조로 수렴했다. 이후 절들은 이 최종 구조를 기준으로 도메인별 구현([4.2 Auction SSE](실시간-통신-Auction-SSE), [4.3 Notification/Wallet SSE](실시간-통신-Notification-Wallet-SSE))과 공통 인프라([4.6 SSE Executor 구조](실시간-통신-SSE-Executor-구조), [4.7 Virtual Thread와 동시성 제한](실시간-통신-Virtual-Thread와-동시성-제한))를 다룬다.
 
 > 이 문서는 claude의 도움을 받아 작성되었습니다.

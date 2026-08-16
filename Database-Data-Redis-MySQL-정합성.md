@@ -4,7 +4,7 @@
 
 ## 왜 이렇게 나눴는가 — 팀 결정 배경
 
-Redis 도입 목적은 세 가지였다: ① 다중 인스턴스 SSE 이벤트 전파(Pub/Sub, [4.1](4.1-SSE-도입-이유.md)), ② 입찰 DB Write 병목 개선, ③ 세션/티켓 저장소 통합. 입찰 병목에 대해 "기존 DB 트랜잭션 중심(락→가격검증→지갑검증→INSERT→UPDATE→COMMIT)" 구조 대신, Redis Hash에 경매 최신 상태만 두고 성공한 입찰만 Redis Stream에 남기는 구조로 결론냈다.
+Redis 도입 목적은 세 가지였다: ① 다중 인스턴스 SSE 이벤트 전파(Pub/Sub, [4.1](실시간-통신-SSE-도입-이유)), ② 입찰 DB Write 병목 개선, ③ 세션/티켓 저장소 통합. 입찰 병목에 대해 "기존 DB 트랜잭션 중심(락→가격검증→지갑검증→INSERT→UPDATE→COMMIT)" 구조 대신, Redis Hash에 경매 최신 상태만 두고 성공한 입찰만 Redis Stream에 남기는 구조로 결론냈다.
 
 **왜 Lua인가**: Hash 갱신과 `XADD` 사이에 실패가 끼면 "Redis 상태는 바뀌었는데 DB에 반영할 이벤트가 사라지는" 상황이 생긴다. 이 둘을 반드시 하나의 원자적 Lua 실행으로 묶는 게 핵심 결정이었다. 소유자 확인 없는 `DEL` 기반 단순 분산 락은 TTL 만료 후 다른 서버가 획득한 락을 이전 서버가 지우는 레이스가 있어 기각했고, "Redis 장애 시 DB 로직으로 폴백"도 다중 인스턴스에서 DB 락/SSE 전파를 다시 풀어야 해 복잡도가 과하다고 판단해 채택하지 않았다 — 대신 기존 DB-락 기반 입찰 코드를 삭제하지 않고 `!redis`/`redis` 프로필로 병존시켜 성능 비교 용도로 남겼다.
 
@@ -20,7 +20,7 @@ event:timeline → auction-timeline-persistence 컨슈머 그룹(리더 락 보�
                → PROCESSED 또는 ERROR
 ```
 
-핵심 Lua 스크립트(`backend/src/main/resources/lua/`): `bid-accept.lua`(입찰 hold/release + 상태전이 + XADD), `auction-close-request.lua`(경매 마감), `auction-ending-transition.lua`(ENDING 전환, [8.3](8.3-Auction-Bid.md) 참고), `wallet-transition.lua`(충전/환불/정산), `order-wallet-transition.lua`(주문 유발 지갑 명령), `auction-create.lua`, `auction-state-seed.lua`/`wallet-bootstrap.lua`(콜드 시드용 조건부 쓰기).
+핵심 Lua 스크립트(`backend/src/main/resources/lua/`): `bid-accept.lua`(입찰 hold/release + 상태전이 + XADD), `auction-close-request.lua`(경매 마감), `auction-ending-transition.lua`(ENDING 전환, [8.3](Database-Data-Auction-Bid) 참고), `wallet-transition.lua`(충전/환불/정산), `order-wallet-transition.lua`(주문 유발 지갑 명령), `auction-create.lua`, `auction-state-seed.lua`/`wallet-bootstrap.lua`(콜드 시드용 조건부 쓰기).
 
 **단일 큐·단일 컨슈머**(이슈 #383): 모든 경매/지갑 이벤트는 하나의 Stream(`event:timeline`)에만 쓰고, 전역에서 활성화된 컨슈머 하나가 Stream ID 순서대로 한 건씩 처리한다. Sharding/병렬 컨슈머는 의도적으로 배제했다 — projection 순서를 단순하게 유지하기 위해서다.
 
@@ -72,13 +72,11 @@ if (!auction.isNextBidEventVersion(event.auctionVersion()))                  // 
 | Lua/XADD 자체 실패 | 상태변경·Stream 둘 다 미적용, HTTP 실패 응답. replay 대상 자체가 없음 |
 | 컨슈머가 Stream을 읽기 전에 죽음 | 이벤트는 Stream에 남고 새 리더가 이어받음 |
 | inbox 기록 실패(DB 커넥션 단절 등) | ACK하지 않아 PEL 재전달로 자동 재시도 |
-| projection 트랜잭션 실패(락 타임아웃/제약 위반/계약 오류) | 현재는 `ERROR` 기록 후 PEL에 남기는 "일괄 자동 재시도" 정책 — 일시 장애와 영구 오류를 구분해 재시도를 제한하는 정책으로의 전환은 아직 팀 결정 대기 |
+| projection 트랜잭션 실패(락 타임아웃/제약 위반/계약 오류) | `ERROR` 기록 후 PEL에 남겨 재시도(일괄 자동 재시도) |
 | 컨슈머가 ACK 직전 중단 | `stream_id`/`event_id` UNIQUE가 중복 삽입을 막고, projection이 멱등적으로 재종료됨 |
 | 리더 락 보유 인스턴스 비정상 종료 | 최대 lease 5분, heartbeat로 연장, TTL 만료 후 새 인스턴스가 획득. 강제 kill 시 운영자가 lock key를 수동 삭제할 수 있으나, 소유자가 살아있는데 지우면 컨슈머가 둘이 될 위험이 있어 무조건 삭제는 금지 |
 
 **관리자 복구 도구**(`/api/admin/auction-stream/recovery`, ADMIN 전용): `GET /status`(PENDING/ERROR 건수, 가장 이른 실패 Stream ID/사유), `GET /events`/`GET /processed-events`(inbox 행 조회), `POST /replay`(첫 `ERROR`를 `PENDING`으로 되돌림 — Redis Stream을 다시 읽지 않고 DB inbox ID 순서로 재투영).
-
-**관측 지표**: Stream length, consumer group lag, PEL 건수/가장 오래된 idle, inbox PENDING/ERROR 건수, Redis `used_memory`/AOF 크기. 이 지표들의 Micrometer 노출과 backlog 임계치 기반 승인 제한(backpressure)은 아직 구현되지 않았다.
 
 ## 버전 컬럼 요약 — 유실/역전 감지
 
