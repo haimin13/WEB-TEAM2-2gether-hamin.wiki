@@ -20,7 +20,7 @@ event:timeline → auction-timeline-persistence 컨슈머 그룹(리더 락 보�
                → PROCESSED 또는 ERROR
 ```
 
-핵심 Lua 스크립트(`backend/src/main/resources/lua/`): `bid-accept.lua`(입찰 hold/release + 상태전이 + XADD), `wallet-transition.lua`(충전/환불/정산), `order-wallet-transition.lua`(주문 유발 지갑 명령), `auction-create.lua`, `auction-state-seed.lua`/`wallet-bootstrap.lua`(콜드 시드용 조건부 쓰기).
+핵심 Lua 스크립트(`backend/src/main/resources/lua/`): `bid-accept.lua`(입찰 hold/release + 상태전이 + XADD), `auction-close-request.lua`(경매 마감), `auction-ending-transition.lua`(ENDING 전환, [8.3](8.3-Auction-Bid.md) 참고), `wallet-transition.lua`(충전/환불/정산), `order-wallet-transition.lua`(주문 유발 지갑 명령), `auction-create.lua`, `auction-state-seed.lua`/`wallet-bootstrap.lua`(콜드 시드용 조건부 쓰기).
 
 **단일 큐·단일 컨슈머**(이슈 #383): 모든 경매/지갑 이벤트는 하나의 Stream(`event:timeline`)에만 쓰고, 전역에서 활성화된 컨슈머 하나가 Stream ID 순서대로 한 건씩 처리한다. Sharding/병렬 컨슈머는 의도적으로 배제했다 — projection 순서를 단순하게 유지하기 위해서다.
 
@@ -76,7 +76,7 @@ if (!auction.isNextBidEventVersion(event.auctionVersion()))                  // 
 | 컨슈머가 ACK 직전 중단 | `stream_id`/`event_id` UNIQUE가 중복 삽입을 막고, projection이 멱등적으로 재종료됨 |
 | 리더 락 보유 인스턴스 비정상 종료 | 최대 lease 5분, heartbeat로 연장, TTL 만료 후 새 인스턴스가 획득. 강제 kill 시 운영자가 lock key를 수동 삭제할 수 있으나, 소유자가 살아있는데 지우면 컨슈머가 둘이 될 위험이 있어 무조건 삭제는 금지 |
 
-**관리자 복구 도구**: `GET /api/admin/auction-stream/recovery/status`(PENDING/ERROR 건수, 가장 이른 실패 Stream ID/사유), `POST /api/admin/auction-stream/recovery/replay`(ADMIN 전용, 첫 `ERROR`를 `PENDING`으로 되돌림 — Redis Stream을 다시 읽지 않고 DB inbox ID 순서로 재투영).
+**관리자 복구 도구**(`/api/admin/auction-stream/recovery`, ADMIN 전용): `GET /status`(PENDING/ERROR 건수, 가장 이른 실패 Stream ID/사유), `GET /events`/`GET /processed-events`(inbox 행 조회), `POST /replay`(첫 `ERROR`를 `PENDING`으로 되돌림 — Redis Stream을 다시 읽지 않고 DB inbox ID 순서로 재투영).
 
 **관측 지표**: Stream length, consumer group lag, PEL 건수/가장 오래된 idle, inbox PENDING/ERROR 건수, Redis `used_memory`/AOF 크기. 이 지표들의 Micrometer 노출과 backlog 임계치 기반 승인 제한(backpressure)은 아직 구현되지 않았다.
 
