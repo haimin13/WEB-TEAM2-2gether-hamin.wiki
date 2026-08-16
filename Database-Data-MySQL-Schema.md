@@ -1,6 +1,8 @@
 # 8.1 MySQL Schema
 
 `backend/src/main/resources/schema.sql` 기준. MySQL 8, `utf8mb4`/`utf8mb4_0900_ai_ci` 고정, 전 테이블 `InnoDB`
+<img alt="schema" src="https://github.com/user-attachments/assets/feaa7e80-16a9-47b3-9c75-b96b57c60727" />
+
 
 ## 전체 테이블 목록
 
