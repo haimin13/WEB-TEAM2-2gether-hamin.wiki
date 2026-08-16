@@ -35,7 +35,7 @@ EXPLAIN SELECT * FROM bids WHERE auction_id = ?
 
 `Bid.markOutbid()`/`markWon()` 로직상 `status='LEADING'`인 row는 경매당 항상 0개 아니면 1개다 — 그래서 정렬 자체보다 "동등 조건에 인덱스가 없어 정렬할 필요조차 없는 후보를 긁어모으는 것"이 근본 원인이었다. 이 쿼리는 `auctions FOR UPDATE` 락을 쥔 트랜잭션 안에서 실행되므로, 이 지연은 곧 락 보유 시간 증가로 이어져 다른 요청의 대기를 늘렸다.
 
-인덱스 적용 후 재검증에서는 HikariCP 고갈이 사라지고 MySQL CPU가 크게 낮아졌으며, 안전 처리량 상한도 크게 올라갔다. 이후 병목은 DB가 아니라 backend CPU(SSE 브로드캐스트)로 넘어갔다 — [6.7 SSE 병목 분석](Performance-SSE-병목-분석) 참고.
+인덱스 적용 후 재검증에서는 HikariCP 고갈이 사라지고 MySQL CPU가 크게 낮아졌으며, 안전 처리량 상한도 크게 올라갔다. 이후 병목은 DB가 아니라 backend CPU(SSE 브로드캐스트)로 넘어갔다 — [6.4 SSE Fan-out 병목과 개선](6.4-SSE-Fan-out-병목과-개선) 참고.
 
 기존 `idx_bids_auction_price(auction_id, bid_price)`는 이 두 인덱스 도입 후 안 쓰이게 되어 제거했다 — `bid_price`는 결과가 어차피 0~1건이라 정렬 컬럼으로 인덱스에 넣을 이유가 없었다.
 

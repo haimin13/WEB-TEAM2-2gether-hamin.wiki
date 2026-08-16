@@ -2,7 +2,7 @@
 
 # 📚 dbidding Wiki
 
-**프로젝트 한 줄 소개**
+**신뢰성 있는 포켓몬 카드 경매 플랫폼**
 
 **소프티어 부트캠프 8기 - Team 2. 2gether**
 
@@ -10,30 +10,55 @@
 
 ### 🗂️ Wiki Navigation
 
+전체 목차는 좌측 사이드바(1~14번)에서 확인할 수 있습니다. 아래는 가장 많이 찾는 문서 바로가기입니다.
+
 </div>
 
 <table align="center">
   <tr>
     <td align="center" width="300">
-      <a href="">
-        <img src="https://img.shields.io/badge/🤝_공통_위키-4A90E2?style=for-the-badge" alt="공통 위키" />
+      <a href="6.1-부하-테스트-전략">
+        <img src="https://img.shields.io/badge/🚀_Performance-4A90E2?style=for-the-badge" alt="Performance" />
       </a>
       <br />
-      <sub>팀 전체 협업 프로세스 & 그라운드 룰</sub>
+      <sub>1~9차 부하 테스트, 병목 분석과 개선</sub>
     </td>
     <td align="center" width="300">
-      <a href="">
-        <img src="https://img.shields.io/badge/📖_기획_&_기능_명세-F16728?style=for-the-badge" alt="기획 & 기능 명세" />
+      <a href="실시간-경매-시스템-경매-및-입찰-정책">
+        <img src="https://img.shields.io/badge/⚡_실시간_경매-F16728?style=for-the-badge" alt="실시간 경매 시스템" />
       </a>
       <br />
-      <sub>기획 & 기능 명세</sub>
+      <sub>입찰 동시성, Redis Lua 원자적 입찰</sub>
     </td>
     <td align="center" width="300">
-      <a href="">
-        <img src="https://img.shields.io/badge/🛠️_백엔드_위키-6DB33F?style=for-the-badge" alt="백엔드 위키" />
+      <a href="7.1-인증-구조-변화">
+        <img src="https://img.shields.io/badge/🔐_Authentication-6DB33F?style=for-the-badge" alt="Authentication" />
       </a>
       <br />
-      <sub>BE 기술 스택 & 아키텍처</sub>
+      <sub>JWT → Redis Session 전환</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="300">
+      <a href="5.1-Redis-도입-배경-실시간-상태-원장으로-사용한-이유">
+        <img src="https://img.shields.io/badge/🧠_Redis_Architecture-D2422F?style=for-the-badge" alt="Redis Architecture" />
+      </a>
+      <br />
+      <sub>실시간 상태 원장, Key 설계, Cold Seed</sub>
+    </td>
+    <td align="center" width="300">
+      <a href="실시간-통신-SSE-도입-이유">
+        <img src="https://img.shields.io/badge/📡_실시간_통신-8E44AD?style=for-the-badge" alt="실시간 통신" />
+      </a>
+      <br />
+      <sub>SSE 도입 이유, Executor 구조, Virtual Thread</sub>
+    </td>
+    <td align="center" width="300">
+      <a href="9.1-AWS-Infrastructure">
+        <img src="https://img.shields.io/badge/☁️_Infrastructure-E67E22?style=for-the-badge" alt="Infrastructure" />
+      </a>
+      <br />
+      <sub>AWS 구성, CI/CD, Monitoring</sub>
     </td>
   </tr>
 </table>
