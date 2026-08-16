@@ -73,7 +73,48 @@ JWT와 Session을 일반론으로 비교하기보다 dbidding의 실제 요구�
 
 ---
 
-> 📷 **캡처/그래프 삽입 위치** — JWT와 Redis Session의 인증·무효화·SSE 처리 경로를 나란히 비교한 다이어그램을 넣어 주세요.
+```mermaid
+flowchart LR
+    subgraph JWT["JWT 기반 인증"]
+        direction LR
+        J1["로그인"]
+        J2["Access / Refresh 발급"]
+        J3["Bearer Token으로 API 요청"]
+        J4["Local Signature / Expiry 검증"]
+        J5["기본 인증 완료"]
+
+        J1 --> J2 --> J3 --> J4 --> J5
+
+        J5 --> J6["즉시 Revoke / 단일 로그인 필요"]
+        J6 --> J7["Revoke Store / Blacklist<br/>Token Family 상태 관리"]
+        J6 --> J8["Refresh Rotation<br/>동시 요청 제어"]
+
+        J5 --> J9["개인화 SSE 연결"]
+        J9 --> J10["SSE Ticket 등 별도 인증 경로"]
+        J10 --> J11["강제 Logout 시<br/>기존 SSE 별도 종료 필요"]
+    end
+
+    subgraph SESSION["Redis Session 기반 인증"]
+        direction LR
+        S1["로그인"]
+        S2["Session 생성"]
+        S3["Redis에 Session 저장"]
+        S4["Session Cookie로 API 요청"]
+        S5["Redis Session 조회"]
+        S6["기본 인증 완료"]
+
+        S1 --> S2 --> S3 --> S4 --> S5 --> S6
+
+        S6 --> S7["Principal Index로 현재 Session 확인"]
+        S7 --> S8["기존 Session 삭제 / 교체"]
+        S8 --> S9["즉시 인증 무효화"]
+
+        S6 --> S10["개인화 SSE 연결"]
+        S10 --> S11["Session Cookie로 인증"]
+        S8 --> S12["Session 종료 이벤트 전파"]
+        S12 --> S13["기존 SSE 연결 종료"]
+    end
+```
 
 ## 3. JWT를 처음 선택한 이유
 JWT의 Local Verification은 확장성이 단순하다.
