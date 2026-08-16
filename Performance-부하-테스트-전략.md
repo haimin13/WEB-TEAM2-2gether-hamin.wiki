@@ -52,9 +52,42 @@
 
 ---
 
-> 📷 **캡처/그래프 삽입 위치** — 부하 테스트 시나리오와 관측 지표를 한눈에 보여 주는 구성도 또는 k6 실행 화면을 넣어 주세요.
-
 ## 3. 테스트 시나리오
+```mermaid
+flowchart LR
+    K["k6<br/>Load Generator"]
+
+    subgraph SC["Test Scenario"]
+        direction TB
+        S1["General Load"]
+        S2["Hot Auction"]
+        S3["SSE Load"]
+        S4["Bid-only"]
+    end
+
+    B["Backend<br/>Spring Boot"]
+
+    DB[("MySQL")]
+    R[("Redis")]
+
+    P["Prometheus"]
+    G["Grafana"]
+
+    K --> SC
+    SC -->|HTTP / SSE| B
+
+    B --> DB
+    B --> R
+
+    B -. JVM / Hikari / Tomcat .-> P
+    DB -. Lock / Connection .-> P
+    R -. CPU / Command .-> P
+
+    P --> G
+
+    K -. RPS / p95 / p99<br/>Failure / VU .-> G
+```
+
 ### 일반 부하
 여러 Auction에 요청을 분산해 전체 API 처리량과 JVM/Connection 상태를 확인한다.
 ### Hot Auction
@@ -131,6 +164,7 @@ SSE를 제거하고 입찰/조회 요청만 수행해 DB 병목과 SSE 병목을
 <td>장기 연결 수립 안정성 확인</td>
 </tr>
 </table>
+
 ### Prometheus / JVM / OS
 <table header-row=\"true\">
 <tr>
@@ -196,8 +230,8 @@ CPU / Lock / Connection / GC 중 병목 축 분리
 
 ---
 
-## 7. 최종 비교 기준
-Redis 적용 후 9차 테스트에서도 동일한 Stage와 시나리오를 유지해 다음을 비교한다.
+## 부록. 비교 기준
+운영이 가능한 상태인 6차 테스트 이후부터는 동일한 Stage와 시나리오를 유지해 다음을 비교한다.
 - Stage별 p95 / p99
 - 실제 처리량
 - 실패율
@@ -207,5 +241,5 @@ Redis 적용 후 9차 테스트에서도 동일한 Stage와 시나리오를 유�
 - Redis CPU / Command Latency
 - SSE 연결 성공률
 - GC / Swap
-Redis 적용 효과는 9차 결과가 나오기 전까지 확정하지 않는다.
+
 > 이 문서는 codex의 도움을 받아 작성하였습니다
