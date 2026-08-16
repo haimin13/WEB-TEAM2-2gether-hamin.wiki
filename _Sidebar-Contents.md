@@ -81,58 +81,58 @@
 - [8.8 Index 설계](Database-Data-Index-설계)
 - [8.9 Redis ↔ MySQL 정합성](Database-Data-Redis-MySQL-정합성)
 
-## ☁️ 10. Infrastructure & Deployment
+## ☁️ 9. Infrastructure & Deployment
 
-- [10.1 AWS Infrastructure](10.1-AWS-Infrastructure)
-- [10.2 Public EC2 - Docker, Nginx, Backend](10.2-Public-EC2-Docker-Nginx-Backend)
-- [10.3 Public EC2 - NAT](10.3-Public-EC2-NAT)
-- [10.4 Private EC2 - MySQL](10.4-Private-EC2-MySQL)
-- [10.5 Private EC2 - Redis](10.5-Private-EC2-Redis)
-- [10.6 Public EC2 - Monitoring](10.6-Public-EC2-Monitoring)
-- [10.7 S3 / CloudFront](10.7-S3-CloudFront)
-- [10.8 CI/CD](10.8-CI-CD)
+- [9.1 AWS Infrastructure](10.1-AWS-Infrastructure)
+- [9.2 Public EC2 - Docker, Nginx, Backend](10.2-Public-EC2-Docker-Nginx-Backend)
+- [9.3 Public EC2 - NAT](10.3-Public-EC2-NAT)
+- [9.4 Private EC2 - MySQL](10.4-Private-EC2-MySQL)
+- [9.5 Private EC2 - Redis](10.5-Private-EC2-Redis)
+- [9.6 Public EC2 - Monitoring](10.6-Public-EC2-Monitoring)
+- [9.7 S3 / CloudFront](10.7-S3-CloudFront)
+- [9.8 CI/CD](10.8-CI-CD)
 
-## 🔥 11. Trouble Shooting
+## 🔥 10. Trouble Shooting
 
-- [11.1 입찰 누적에 따른 MySQL filesort 병목](Trouble-Shooting-MySQL-filesort-병목)
-- [11.2 HikariCP Connection Pool 고갈](Trouble-Shooting-HikariCP-Connection-Pool-고갈)
-- [11.3 Redis Cold Seed N+1](Trouble-Shooting-Redis-Cold-Seed-N-1)
-- [11.4 Redis TTL로 인한 stale state 위험](Trouble-Shooting-Redis-TTL-stale-state)
-- [11.5 Redis 경매 종료 Scheduler 무한루프](Trouble-Shooting-Redis-경매-종료-Scheduler-무한루프)
-- [11.6 Redis / MySQL 시간 정밀도 불일치](Trouble-Shooting-Redis-MySQL-시간-정밀도-불일치)
-- [11.7 Projection 전체 정지 문제](Trouble-Shooting-Projection-전체-정지)
-- [11.8 Notification Recovery Deadlock](Trouble-Shooting-Notification-Recovery-Deadlock)
-- [11.9 SSE 무한 재연결](Trouble-Shooting-SSE-무한-재연결)
-- [11.10 SSE CPU 병목](Trouble-Shooting-SSE-CPU-병목)
-- [11.11 Redis 큰 정수 / Lua IEEE-754 문제](Trouble-Shooting-Redis-Lua-IEEE-754)
+- [10.1 입찰 누적에 따른 MySQL filesort 병목](Trouble-Shooting-MySQL-filesort-병목)
+- [10.2 HikariCP Connection Pool 고갈](Trouble-Shooting-HikariCP-Connection-Pool-고갈)
+- [10.3 Redis Cold Seed N+1](Trouble-Shooting-Redis-Cold-Seed-N-1)
+- [10.4 Redis TTL로 인한 stale state 위험](Trouble-Shooting-Redis-TTL-stale-state)
+- [10.5 Redis 경매 종료 Scheduler 무한루프](Trouble-Shooting-Redis-경매-종료-Scheduler-무한루프)
+- [10.6 Redis / MySQL 시간 정밀도 불일치](Trouble-Shooting-Redis-MySQL-시간-정밀도-불일치)
+- [10.7 Projection 전체 정지 문제](Trouble-Shooting-Projection-전체-정지)
+- [10.8 Notification Recovery Deadlock](Trouble-Shooting-Notification-Recovery-Deadlock)
+- [10.9 SSE 무한 재연결](Trouble-Shooting-SSE-무한-재연결)
+- [10.10 SSE CPU 병목](Trouble-Shooting-SSE-CPU-병목)
+- [10.11 Redis 큰 정수 / Lua IEEE-754 문제](Trouble-Shooting-Redis-Lua-IEEE-754)
 
-## 📊 12. Monitoring & Operations
+## 📊 11. Monitoring & Operations
 
-- [12.1 Prometheus Metrics](Monitoring-Operations-Prometheus-Metrics)
-- [12.2 Grafana Dashboard](Monitoring-Operations-Grafana-Dashboard)
-- [12.3 SSE Connection Metrics](Monitoring-Operations-SSE-Connection-Metrics)
-- [12.4 Redis Metrics](Monitoring-Operations-Redis-Metrics)
-- [12.5 Projection Monitoring](Monitoring-Operations-Projection-Monitoring)
-- [12.6 Admin Recovery 기능](Monitoring-Operations-Admin-Recovery)
+- [11.1 Prometheus Metrics](Monitoring-Operations-Prometheus-Metrics)
+- [11.2 Grafana Dashboard](Monitoring-Operations-Grafana-Dashboard)
+- [11.3 SSE Connection Metrics](Monitoring-Operations-SSE-Connection-Metrics)
+- [11.4 Redis Metrics](Monitoring-Operations-Redis-Metrics)
+- [11.5 Projection Monitoring](Monitoring-Operations-Projection-Monitoring)
+- [11.6 Admin Recovery 기능](Monitoring-Operations-Admin-Recovery)
 
-## 📚 13. Development
+## 📚 12. Development
 
-- [13.1 Git Branch 전략](Development-Git-Branch-전략)
-- [13.2 Issue / PR Convention](Development-Issue-PR-Convention)
-- [13.4 Backend 개발 환경](Development-Backend-개발-환경)
-- [13.5 Frontend 개발 환경](Development-Frontend-개발-환경)
-- [13.6 Local 실행 방법](Development-Local-실행-방법)
+- [12.1 Git Branch 전략](Development-Git-Branch-전략)
+- [12.2 Issue / PR Convention](Development-Issue-PR-Convention)
+- [12.4 Backend 개발 환경](Development-Backend-개발-환경)
+- [12.5 Frontend 개발 환경](Development-Frontend-개발-환경)
+- [12.6 Local 실행 방법](Development-Local-실행-방법)
 
-## 📝 14. 데일리스크럼 & 회고
+## 📝 13. 데일리스크럼 & 회고
 
-- [14.1 기술 선택의 변화](데일리스크럼-회고-기술-선택의-변화)
-- [14.2 데일리스크럼](데일리스크럼-회고-데일리스크럼)
-- [14.3 잘한 점](데일리스크럼-회고-잘한-점)
-- [14.4 아쉬운 점](데일리스크럼-회고-아쉬운-점)
-- [14.5 추가 개선 사항](데일리스크럼-회고-추가-개선-사항)
-- [14.6 팀 회고](데일리스크럼-회고-팀-회고)
+- [13.1 기술 선택의 변화](데일리스크럼-회고-기술-선택의-변화)
+- [13.2 데일리스크럼](데일리스크럼-회고-데일리스크럼)
+- [13.3 잘한 점](데일리스크럼-회고-잘한-점)
+- [13.4 아쉬운 점](데일리스크럼-회고-아쉬운-점)
+- [13.5 추가 개선 사항](데일리스크럼-회고-추가-개선-사항)
+- [13.6 팀 회고](데일리스크럼-회고-팀-회고)
 
-## 📝 15. 회의록
+## 📝 14. 회의록
 
 - [회의록 1](회의록-1)
 - [회의록 2](회의록-2)
