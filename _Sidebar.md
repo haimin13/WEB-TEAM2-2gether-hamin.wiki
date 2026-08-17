@@ -27,15 +27,15 @@
 
 ## 📡 4. 실시간 통신
 
-- [4.1 SSE 도입 이유](실시간-통신-SSE-도입-이유)
-- [4.2 Auction SSE](실시간-통신-Auction-SSE)
-- [4.3 Notification / Wallet SSE](실시간-통신-Notification-Wallet-SSE)
-- [4.4 SSE 이벤트 계약](실시간-통신-SSE-이벤트-계약)
-- [4.5 SSE 재연결 및 Backoff](실시간-통신-SSE-재연결-및-Backoff)
-- [4.6 SSE Executor 구조](실시간-통신-SSE-Executor-구조)
-- [4.7 Virtual Thread와 동시성 제한](실시간-통신-Virtual-Thread와-동시성-제한)
-- [4.8 SSE 이벤트 순서·중복·유실처리·느린 구독자](실시간-통신-SSE-이벤트-순서·중복·유실처리·느린-구독자)
-- [4.9 멀티 인스턴스 릴레이 - Redis Pub/Sub](실시간-통신-멀티-인스턴스-릴레이-Redis-Pub-Sub)
+- [4.1 SSE 도입 이유](4.1-실시간-통신-SSE-도입-이유)
+- [4.2 Auction SSE](4.2-실시간-통신-Auction-SSE)
+- [4.3 Notification / Wallet SSE](4.3-실시간-통신-Notification-Wallet-SSE)
+- [4.4 SSE 이벤트 계약](4.4-실시간-통신-SSE-이벤트-계약)
+- [4.5 SSE 재연결 및 Backoff](4.5-실시간-통신-SSE-재연결-및-Backoff)
+- [4.6 SSE Executor 구조](4.6-실시간-통신-SSE-Executor-구조)
+- [4.7 Virtual Thread와 동시성 제한](4.7-실시간-통신-Virtual-Thread와-동시성-제한)
+- [4.8 SSE 이벤트 순서·중복·유실처리·느린 구독자](4.8-실시간-통신-SSE-이벤트-순서·중복·유실처리·느린-구독자)
+- [4.9 멀티 인스턴스 릴레이 - Redis Pub/Sub](4.9-실시간-통신-멀티-인스턴스-릴레이-Redis-Pub-Sub)
 
 ## 🧠 5. Redis Architecture
 
@@ -72,15 +72,15 @@
 
 ## 💾 8. Database & Data
 
-- [8.1 MySQL Schema](Database-Data-MySQL-Schema)
-- [8.2 주요 도메인 모델](Database-Data-주요-도메인-모델)
-- [8.3 Auction / Bid](Database-Data-Auction-Bid)
-- [8.4 Wallet / Wallet Hold](Database-Data-Wallet-Wallet-Hold)
-- [8.5 Order](Database-Data-Order)
-- [8.6 Card / Statistics](Database-Data-Card-Statistics)
-- [8.7 Notification](Database-Data-Notification)
-- [8.8 Index 설계](Database-Data-Index-설계)
-- [8.9 Redis ↔ MySQL 정합성](Database-Data-Redis-MySQL-정합성)
+- [8.1 MySQL Schema](8.1-Database-Data-MySQL-Schema)
+- [8.2 주요 도메인 모델](8.2-Database-Data-주요-도메인-모델)
+- [8.3 Auction / Bid](8.3-Database-Data-Auction-Bid)
+- [8.4 Wallet / Wallet Hold](8.4-Database-Data-Wallet-Wallet-Hold)
+- [8.5 Order](8.5-Database-Data-Order)
+- [8.6 Card / Statistics](8.6-Database-Data-Card-Statistics)
+- [8.7 Notification](8.7-Database-Data-Notification)
+- [8.8 Index 설계](8.8-Database-Data-Index-설계)
+- [8.9 Redis ↔ MySQL 정합성](8.9-Database-Data-Redis-MySQL-정합성)
 
 ## ☁️ 9. Infrastructure & Deployment
 
