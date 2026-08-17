@@ -95,17 +95,17 @@
 
 ## 🔥 10. Trouble Shooting
 
-- [10.1 입찰 누적에 따른 MySQL filesort 병목](Trouble-Shooting-MySQL-filesort-병목)
-- [10.2 HikariCP Connection Pool 고갈](Trouble-Shooting-HikariCP-Connection-Pool-고갈)
-- [10.3 Redis Cold Seed N+1](Trouble-Shooting-Redis-Cold-Seed-N-1)
-- [10.4 Redis TTL로 인한 stale state 위험](Trouble-Shooting-Redis-TTL-stale-state)
-- [10.5 Redis 경매 종료 Scheduler 무한루프](Trouble-Shooting-Redis-경매-종료-Scheduler-무한루프)
-- [10.6 Redis / MySQL 시간 정밀도 불일치](Trouble-Shooting-Redis-MySQL-시간-정밀도-불일치)
-- [10.7 Projection 전체 정지 문제](Trouble-Shooting-Projection-전체-정지)
-- [10.8 Notification Recovery Deadlock](Trouble-Shooting-Notification-Recovery-Deadlock)
-- [10.9 SSE 무한 재연결](Trouble-Shooting-SSE-무한-재연결)
-- [10.10 SSE CPU 병목](Trouble-Shooting-SSE-CPU-병목)
-- [10.11 Redis 큰 정수 / Lua IEEE-754 문제](Trouble-Shooting-Redis-Lua-IEEE-754)
+- [10.1 입찰 누적에 따른 MySQL filesort 병목](10.1-Trouble-Shooting-MySQL-filesort-병목)
+- [10.2 HikariCP Connection Pool 고갈](10.2-Trouble-Shooting-HikariCP-Connection-Pool-고갈)
+- [10.3 Redis Cold Seed N+1](10.3-Trouble-Shooting-Redis-Cold-Seed-N-1)
+- [10.4 Redis TTL로 인한 stale state 위험](10.4-Trouble-Shooting-Redis-TTL-stale-state)
+- [10.5 Redis 경매 종료 Scheduler 무한루프](10.5-Trouble-Shooting-Redis-경매-종료-Scheduler-무한루프)
+- [10.6 Redis / MySQL 시간 정밀도 불일치](10.6-Trouble-Shooting-Redis-MySQL-시간-정밀도-불일치)
+- [10.7 Projection 전체 정지 문제](10.7-Trouble-Shooting-Projection-전체-정지)
+- [10.8 Notification Recovery Deadlock](10.8-Trouble-Shooting-Notification-Recovery-Deadlock)
+- [10.9 SSE 무한 재연결](10.9-Trouble-Shooting-SSE-무한-재연결)
+- [10.10 SSE CPU 병목](10.10-Trouble-Shooting-SSE-CPU-병목)
+- [10.11 Redis 큰 정수 / Lua IEEE-754 문제](10.11-Trouble-Shooting-Redis-Lua-IEEE-754)
 
 ## 📊 11. Monitoring & Operations
 
