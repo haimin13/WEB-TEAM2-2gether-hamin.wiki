@@ -12,7 +12,7 @@
 ## 📐 2. Architecture
 
 - [2.1 전체 시스템 아키텍처](Architecture-전체-시스템-아키텍처)
-- [2.2 Backend Architecture](Architecture-Backend-Architecture)
+- [2.2 Backend Architecture](2.2-Architecture-Backend-Architecture)
 - [2.5 Database ERD](2.5-Architecture-Database-ERD)
 - [2.6 주요 데이터 흐름](2.6-Architecture-주요-데이터-흐름)
 
