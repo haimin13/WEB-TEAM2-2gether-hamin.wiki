@@ -47,7 +47,7 @@
       <sub>실시간 상태 원장, Key 설계, Cold Seed</sub>
     </td>
     <td align="center" width="300">
-      <a href="실시간-통신-SSE-도입-이유">
+      <a href="4.1-실시간-통신-SSE-도입-이유">
         <img src="https://img.shields.io/badge/📡_실시간_통신-8E44AD?style=for-the-badge" alt="실시간 통신" />
       </a>
       <br />
