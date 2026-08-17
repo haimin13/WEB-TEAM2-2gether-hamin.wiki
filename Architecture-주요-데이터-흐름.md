@@ -39,7 +39,7 @@ sequenceDiagram
 
 ## 로그인 / 세션
 
-JWT는 완전히 제거됐고, 세션 쿠키(Spring Session Data Redis) 기반이다.
+세션 쿠키(Spring Session Data Redis) 기반이다.
 
 ```mermaid
 sequenceDiagram
