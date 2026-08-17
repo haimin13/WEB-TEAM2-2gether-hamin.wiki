@@ -118,11 +118,11 @@
 
 ## 📚 12. Development
 
-- [12.1 Git Branch 전략](Development-Git-Branch-전략)
-- [12.2 Issue / PR Convention](Development-Issue-PR-Convention)
-- [12.4 Backend 개발 환경](Development-Backend-개발-환경)
-- [12.5 Frontend 개발 환경](Development-Frontend-개발-환경)
-- [12.6 Local 실행 방법](Development-Local-실행-방법)
+- [12.1 Git Branch 전략](12.1-Git-Branch-전략)
+- [12.2 Issue / PR Convention](12.2-Issue-PR-Convention)
+- [12.4 Backend 개발 환경](12.4-Backend-개발-환경)
+- [12.5 Frontend 개발 환경](12.5-Frontend-개발-환경)
+- [12.6 Local 실행 방법](12.6-Local-실행-방법)
 
 ## 📝 13. 데일리스크럼 & 회고
 
