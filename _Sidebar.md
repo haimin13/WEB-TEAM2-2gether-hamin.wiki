@@ -13,8 +13,8 @@
 
 - [2.1 전체 시스템 아키텍처](Architecture-전체-시스템-아키텍처)
 - [2.2 Backend Architecture](Architecture-Backend-Architecture)
-- [2.5 Database ERD](2.5-Architecture-Database-ERD)
-- [2.6 주요 데이터 흐름](2.6-Architecture-주요-데이터-흐름)
+- [2.3 Database ERD](2.5-Architecture-Database-ERD)
+- [2.4 주요 데이터 흐름](2.6-Architecture-주요-데이터-흐름)
 
 ## ⚡ 3. 실시간 경매 시스템
 
@@ -122,9 +122,9 @@
 
 - [12.1 Git Branch 전략](12.1-Git-Branch-전략)
 - [12.2 Issue / PR Convention](12.2-Issue-PR-Convention)
-- [12.4 Backend 개발 환경](12.4-Backend-개발-환경)
-- [12.5 Frontend 개발 환경](12.5-Frontend-개발-환경)
-- [12.6 Local 실행 방법](12.6-Local-실행-방법)
+- [12.3 Backend 개발 환경](12.3-Backend-개발-환경)
+- [12.4 Frontend 개발 환경](12.4-Frontend-개발-환경)
+- [12.5 Local 실행 방법](12.5-Local-실행-방법)
 
 ## 📝 13. 데일리스크럼 & 회고
 
