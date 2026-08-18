@@ -48,6 +48,7 @@
 - [5.6 Redis Stream → DB 반영과 누락 복구](5.6-Redis-Stream-DB-반영과-누락-복구)
 - [5.7 TTL 정책](5.7-TTL-정책)
 - [5.8 Redis 장애 및 복구 전략](5.8-Redis-장애-및-복구-전략)
+- [5.9 Redis Data Structure](5.9-Redis-Data-Structure)
 
 ## 🚀 6. Performance
 
