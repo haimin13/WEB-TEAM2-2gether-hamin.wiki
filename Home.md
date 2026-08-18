@@ -71,7 +71,7 @@
 
 | [이은기](https://github.com/eunki01) | [정세호](https://github.com/JeongSH1) | [김현문](https://github.com/hyeonyway) | [임하민](https://github.com/haimin13) |
 | :---: | :---: | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/38db6764-513a-421e-be48-475ca9f86dd3" width="120"> |  | <img src="https://github.com/user-attachments/assets/2beb3840-6582-4bdd-bd33-7bb5911ca5e9" width="120"> | <img src="https://github.com/user-attachments/assets/a1c87eb5-fcc6-43d2-8a56-f77a02376a1f" width="120"> |
+| <img src="https://github.com/user-attachments/assets/38db6764-513a-421e-be48-475ca9f86dd3" width="120"> | <img src="https://github.com/user-attachments/assets/85f97f98-b4fa-4894-9dcd-59bded030046" width="120"> | <img src="https://github.com/user-attachments/assets/90db0c95-ad08-4f57-bf5e-22e733641b5d" width="120"> | <img src="https://github.com/user-attachments/assets/a1c87eb5-fcc6-43d2-8a56-f77a02376a1f" width="120"> |
 | **Backend** | **Backend** | **Backend** | **Backend** |
 
 
