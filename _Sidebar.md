@@ -108,6 +108,7 @@
 - [10.9 SSE 무한 재연결](10.9-Trouble-Shooting-SSE-무한-재연결)
 - [10.10 SSE CPU 병목](10.10-Trouble-Shooting-SSE-CPU-병목)
 - [10.11 Redis 큰 정수 / Lua IEEE-754 문제](10.11-Trouble-Shooting-Redis-Lua-IEEE-754)
+- [10.12 SSE 느린 구독자로 인한 가상 스레드 캡 잠식](10.12-Trouble-Shooting-SSE-느린-구독자로-인한-가상-스레드-캡-잠식)
 
 ## 📊 11. Monitoring & Operations
 
